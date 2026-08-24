@@ -1,0 +1,9 @@
+list:
+  - deputy_head_nurse_count: 1
+    shift_night_count: 3
+    name: 航空醫學大樓 八病房
+    total_beds: 44
+    head_nurse_count: 1
+    staff_nurse_count: 17
+    shift_day_count: 5
+    shift_evening_count: 4
