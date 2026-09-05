@@ -1,0 +1,92 @@
+photos:
+  - type: 單人房
+    images: []
+    description: 獨立衛浴、備有陪病椅,健保不給付差額由病人自付。
+  - type: 雙人房
+    images:
+      - /assets/uploads/double-room.jpg
+      - /assets/uploads/double-room-sink.jpg
+      - /assets/uploads/double-room-bathroom.jpg
+    description: 共用衛浴、每床各附陪病椅,兩床以布簾區隔。
+single_room_beds:
+  - label: "0811"
+    occupied: true
+  - label: "0812"
+    occupied: true
+  - label: "0813"
+    occupied: false
+  - label: "0815"
+    occupied: true
+  - label: "0816"
+    occupied: true
+  - label: "0817"
+    occupied: true
+double_room_beds:
+  - room: "0801"
+    gender: 女
+    bed1_occupied: true
+    bed2_occupied: false
+  - room: "0802"
+    gender: 男
+    bed1_occupied: true
+    bed2_occupied: true
+  - room: "0803"
+    gender: 女
+    bed1_occupied: true
+    bed2_occupied: true
+  - room: "0805"
+    gender: 男
+    bed1_occupied: true
+    bed2_occupied: true
+  - room: "0825"
+    gender: 女
+    bed1_occupied: true
+    bed2_occupied: true
+insured_quad_room_beds:
+  - gender: 男
+    bed4_occupied: true
+    bed3_occupied: true
+    bed2_occupied: true
+    bed1_occupied: true
+    room: "0806"
+  - gender: 女
+    bed4_occupied: true
+    bed3_occupied: true
+    bed2_occupied: true
+    bed1_occupied: false
+    room: "0807"
+  - gender: 女
+    bed4_occupied: true
+    bed3_occupied: true
+    bed2_occupied: true
+    bed1_occupied: true
+    room: "0808"
+  - gender: 男
+    bed4_occupied: true
+    bed3_occupied: true
+    bed2_occupied: true
+    bed1_occupied: false
+    room: "0809"
+  - gender: 男
+    bed4_occupied: true
+    bed3_occupied: true
+    bed2_occupied: true
+    bed1_occupied: true
+    room: "0810"
+  - gender: 男
+    bed4_occupied: true
+    bed3_occupied: true
+    bed2_occupied: true
+    bed1_occupied: true
+    room: "0818"
+insured_double_room_beds:
+  - room: "0819"
+    bed1_occupied: false
+    bed2_occupied: false
+  - room: "0820"
+    bed1_occupied: true
+    bed2_occupied: true
+    gender: 男
+  - room: "0821"
+    bed1_occupied: false
+    bed2_occupied: false
