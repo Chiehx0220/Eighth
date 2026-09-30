@@ -1,0 +1,32 @@
+list:
+  - name: 健安看護服務中心
+    category: 看護
+    icon: elderly
+    phones:
+      - label: 平日聯絡
+        number: 0909-576-716
+      - label: 假日請撥打公司電話
+        number: 02-27788-9163
+    address: 台北市南港區東明街1巷23號
+    note: 高蓁翎(巡班督導主管)
+  - name: H專業剪髮
+    category: 病床洗髮
+    icon: content_cut
+    phones:
+      - number: 0935-758-171
+    address: 台北市松山區八德路三段76號2F之67
+    note: 洗剪燙染 修手足
+  - name: 金麟生命
+    category: 喪葬業務
+    icon: volunteer_activism
+    phones:
+      - number: 0800-555-186
+    note: 往生者一律送至本院往生室 如家屬已自行洽妥禮儀公司,亦請透過往生室統一聯繫對接
+  - name: 仁光救護車有限公司
+    category: 救護車
+    icon: local_hospital
+    phones:
+      - number: (02)2595-1111
+      - number: (02)2598-0000
+    note: 台北市政府衛生局評鑑特優民間救護車機構。
+    address: 臺北市大同區哈密街23巷20號
