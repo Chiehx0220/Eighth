@@ -58,7 +58,7 @@ groups:
         price: "378.3"
         unit: 瓶
         images:
-          - /assets/uploads/康威無痛脫膠噴霧.jpg
+          - /assets/uploads/康威無痛脫膠噴霧-去背.webp
       - name: 3M 抗敏膠布
         price: "48.8"
         unit: 卷
@@ -81,7 +81,7 @@ groups:
         price: "137.8"
         unit: 個
         images:
-          - /assets/uploads/骨科便盆.jpg
+          - /assets/uploads/骨科便盆-去背.webp
       - name: 沖洗壺
         price: "19.5"
         unit: 個
