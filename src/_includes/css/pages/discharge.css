@@ -1,0 +1,12 @@
+/* 出院步驟 */
+
+.step { display: flex; align-items: center; gap: 16px; }
+.step__no { flex: 0 0 2.4rem; text-align: center; font-size: 2.6rem; color: var(--tone); }
+.step p { font-size: 0.9rem; }
+
+.certs summary { display: flex; align-items: center; gap: 12px; min-height: 36px; font-weight: 700; font-size: 0.92rem; cursor: pointer; list-style: none; }
+.certs summary::-webkit-details-marker { display: none; }
+.certs summary .material-symbols-outlined { color: var(--tone); }
+.certs summary::after { content: "+"; margin-left: auto; font-family: var(--font-display); font-size: 1.3rem; color: var(--ink-soft); }
+.certs details[open] summary::after { content: "−"; }
+.certs details p { padding: 6px 0 2px 36px; }

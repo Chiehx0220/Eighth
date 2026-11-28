@@ -1,0 +1,22 @@
+/* 識別證、護病比 */
+
+.badge__head { position: relative; padding-top: 34px; text-align: center; }
+/* 掛繩孔 */
+.badge__head::before {
+  content: ""; position: absolute; top: 12px; left: 50%; width: 52px; height: 9px;
+  margin-left: -26px; border-radius: 9px; background: var(--board);
+}
+.badge__head p { font-size: 0.8rem; }
+
+.crew { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; }
+.crew > * + * { border-left: 1px dashed var(--rule); }
+.crew b { display: block; font-size: 2.2rem; color: var(--tone); }
+.crew span { font-size: 0.75rem; color: var(--ink-soft); }
+
+.shift__head { display: flex; align-items: center; gap: 8px; }
+.shift__head .material-symbols-outlined { color: var(--tone); }
+.shift__head b { margin-left: auto; font-size: 1.1rem; }
+/* 護病比點陣 */
+.ratio { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 8px; }
+.ratio i { width: 9px; height: 9px; border-radius: 50%; background: var(--rule); }
+.ratio i:first-child { width: 17px; height: 17px; margin-right: 4px; background: var(--tone); }

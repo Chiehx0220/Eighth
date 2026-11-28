@@ -1,0 +1,82 @@
+/* 設計代幣 */
+
+:root {
+  --font-scale: 1;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, sans-serif;
+  --font-display: "Noto Serif TC", "Noto Serif", serif;
+
+  --board: #2d4a3e;
+  --on-board: #e9e7da;
+  --on-board-soft: #c3ccc0;
+  --accent: #f3c56a;
+  --on-accent: #22362f;
+
+  --paper: #fbf7ea;
+  --pulp: color-mix(in srgb, var(--paper) 45%, #fff);
+  --paper-lip: rgba(255, 255, 255, 0.95);
+  --ink: #22362f;
+  --ink-soft: #5d6b62;
+  --rule: color-mix(in srgb, var(--ink) 18%, transparent);
+  --wash: color-mix(in srgb, var(--ink) 6%, transparent);
+  --ticket-shadow: rgba(8, 20, 14, 0.35);
+
+  --ok: #2e6b1f;
+  --warn: #80540a;
+  --danger: #a3312a;
+
+  --stay-tint: #dfe8d6;
+  --stay-tone: #2f6650;
+  --help-tint: #f5e3b8;
+  --help-tone: #80540a;
+  --say-tint: #f1d3c4;
+  --say-tone: #93382c;
+
+  --scene-sky: #d3e5e7;
+  --scene-sun: #f3c56a;
+  --scene-cloud: #ffffff;
+  --scene-far: #a7c0bd;
+  --scene-mid: #6f977d;
+
+  --radius: 16px;
+
+  /* 打孔規格 */
+  --pitch: 7px;
+  --hole: 1.6px;
+  --notch: 9px;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root[data-theme="dark"] {
+  --board: #14231d;
+  --on-board: #c9d0c6;
+  --on-board-soft: #9fada3;
+
+  --paper: #243730;
+  --pulp: #5d7267;
+  --paper-lip: rgba(255, 255, 255, 0.14);
+  --ink: #f0ede0;
+  --ink-soft: #b3bfb6;
+
+  --ok: #98d581;
+  --warn: #f0c56b;
+  --danger: #ffb4ab;
+
+  --stay-tint: #2e4a3b;
+  --stay-tone: #bfe0c8;
+  --help-tint: #4a4128;
+  --help-tone: #f0d491;
+  --say-tint: #4a302b;
+  --say-tone: #f2b9ab;
+
+  --scene-sky: #172733;
+  --scene-sun: #e8e4d3;
+  --scene-cloud: #5d7580;
+  --scene-far: #26403f;
+  --scene-mid: #1f382d;
+}
+
+/* 頁面色 */
+:root,
+.tone-stay { --tone: var(--stay-tone); --tint: var(--stay-tint); }
+.tone-help { --tone: var(--help-tone); --tint: var(--help-tint); }
+.tone-say { --tone: var(--say-tone); --tint: var(--say-tint); }

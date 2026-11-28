@@ -1,0 +1,12 @@
+/* 訪客證、假單 */
+
+.pass__head { display: flex; align-items: center; justify-content: space-between; }
+.pass__head .material-symbols-outlined { font-size: 30px; }
+.hours { display: flex; flex-wrap: wrap; gap: 10px; }
+.hours > div { flex: 1 1 8rem; text-align: center; }
+.hours span { font-size: 0.75rem; color: var(--ink-soft); }
+.hours b { display: block; font-size: 1.45rem; color: var(--tone); white-space: nowrap; }
+
+.rules { font-size: 0.88rem; }
+.form-head { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 3px double var(--rule); }
+.form-intro { margin-top: 10px; }

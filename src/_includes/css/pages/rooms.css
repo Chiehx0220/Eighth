@@ -1,0 +1,23 @@
+/* 房卡 */
+
+.room-photos { position: relative; aspect-ratio: 4 / 3; background: var(--wash); display: flex; align-items: center; justify-content: center; color: var(--ink-soft); }
+.room-photos__track { display: flex; width: 100%; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.room-photos__track img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+.room-photos__dots { position: absolute; bottom: 10px; left: 0; right: 0; display: flex; justify-content: center; gap: 8px; }
+.room-photos__dot { width: 44px; height: 34px; padding: 0; overflow: hidden; border: 2px solid rgba(255, 255, 255, 0.7); border-radius: 6px; opacity: 0.8; cursor: pointer; }
+.room-photos__dot.is-active { border-color: var(--accent); opacity: 1; }
+.room-photos__dot img { width: 100%; height: 100%; object-fit: cover; }
+
+.room__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.room__head h2 { font-size: 1.4rem; }
+.room__rates { display: flex; align-items: flex-end; gap: 18px; flex-wrap: wrap; }
+.room__rate b { display: block; font-size: 2rem; color: var(--tone); }
+.room__rate--minor b { font-size: 1.2rem; color: var(--ink); }
+.room__rate span { font-size: 0.72rem; color: var(--ink-soft); }
+.room__rates + .btn { margin-top: 16px; }
+
+.fees { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.fees th { font-weight: 400; font-size: 0.7rem; color: var(--ink-soft); text-align: right; vertical-align: bottom; padding-bottom: 6px; }
+.fees th:first-child, .fees td:first-child { text-align: left; }
+.fees td { padding: 11px 0; border-top: 1px dashed var(--rule); text-align: right; font-variant-numeric: tabular-nums; }
+.fees td:first-child { font-weight: 700; }

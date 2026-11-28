@@ -1,0 +1,61 @@
+/* 員工元件 */
+
+.idcard { max-width: 400px; margin: 0 auto; }
+.form-error { margin: 10px 0 0; color: var(--danger); font-size: 0.85rem; }
+#staff-gate .btn { margin-top: 18px; }
+
+.greeting p { display: inline-block; padding: 4px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.8rem; }
+#staff-content > * + * { margin-top: 16px; }
+
+.group-title { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 3px double var(--rule); font-size: 0.95rem; }
+.group-title .material-symbols-outlined { font-size: 20px; color: var(--tone); }
+.applications-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.applications-list__status { padding: 8px 0; font-size: 0.8rem; opacity: 0.8; }
+.applications-list__item { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 10px 0; }
+.applications-list__item + .applications-list__item { border-top: 1px dashed var(--rule); }
+.applications-list__info { display: flex; flex-direction: column; line-height: 1.4; min-width: 0; }
+.applications-list__meta { font-size: 0.72rem; color: var(--ink-soft); }
+.applications-list__item-actions { display: flex; gap: 4px; margin-left: auto; }
+.applications-list__item .btn { min-height: 36px; padding: 4px 14px; font-size: 0.8rem; }
+
+.bed-status-toolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 10px 4px 0; }
+.bed-status-toolbar__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+#bed-hold-add, #bed-status-edit { background: var(--accent); color: var(--on-accent); }
+#bed-status-save { background: var(--accent); color: var(--on-accent); }
+
+.bed-status-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0 4px; font-size: 0.75rem; color: var(--on-board-soft); }
+.bed-status-legend__item { display: inline-flex; align-items: center; gap: 6px; }
+.bed-status-legend__swatch { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; border-radius: 5px; }
+.bed-status-legend__swatch--vacant { background: var(--ok); }
+.bed-status-legend__swatch--held { border: 2px solid var(--accent); }
+.bed-status-legend__swatch--held .material-symbols-outlined { font-size: 12px; }
+
+/* 床位板 */
+.bed-status-sections { display: flex; flex-direction: column; gap: 16px; }
+.bed-status-card { padding: 16px; border-radius: var(--radius); background: var(--paper); color: var(--ink); box-shadow: 0 8px 14px -6px var(--ticket-shadow); }
+.bed-status-card__head, .bed-status-room-tile__head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.bed-status-card__head { padding-bottom: 10px; margin-bottom: 12px; border-bottom: 3px double var(--rule); }
+.bed-status-card__title-group { display: flex; align-items: center; gap: 8px; }
+.bed-status-card__title { font-family: var(--font-display); font-weight: 700; }
+.bed-status-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+.bed-status-grid--rooms { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.bed-status-room-tile { min-width: 0; padding: 10px; border-radius: 10px; background: var(--wash); }
+.bed-status-room-tile__number { font-family: var(--font-display); font-weight: 700; }
+.bed-status-room-tile__beds { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
+
+.bed-status-chip { justify-content: center; width: 100%; min-height: 34px; padding: 0 6px; border-radius: 8px; cursor: default; }
+.bed-status-chip--free { border-color: transparent; background: var(--ok); color: var(--paper); font-weight: 700; }
+.bed-status-chip--editable { cursor: pointer; }
+.bed-status-chip--editable:hover { filter: brightness(1.1); }
+.bed-status-chip--pending { outline: 2px dashed var(--tone); outline-offset: 2px; }
+.bed-status-chip--held { border: 2px solid var(--warn); }
+.bed-status-chip .material-symbols-outlined { font-size: 15px; }
+
+.bed-status-gender-badge { width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--wash); }
+.bed-status-gender-badge .material-symbols-outlined { font-size: 18px; }
+.bed-status-segmented { display: inline-flex; overflow: hidden; border: 1px solid var(--rule); border-radius: 999px; }
+.bed-status-segmented--pending { outline: 2px dashed var(--tone); outline-offset: 2px; }
+.bed-status-segment { width: 32px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; }
+.bed-status-segment + .bed-status-segment { border-left: 1px solid var(--rule); }
+.bed-status-segment--selected { background: var(--tint); color: var(--tone); }
+.bed-status-segment .material-symbols-outlined { font-size: 16px; }

@@ -15,7 +15,7 @@
 (function () {
   "use strict";
 
-  // 載入中文字型與 Material Symbols 圖示字型
+  // 字型載入
   var fontLink = document.createElement("link");
   fontLink.rel = "stylesheet";
   fontLink.href =
@@ -48,7 +48,7 @@
     "  --md-sys-shape-corner-full: 999px;",
     "}",
 
-    /* 整體字體與底色 */
+    /* 字體、底色 */
     ".form-area, .form-area * {",
     '  font-family: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif !important;',
     "}",
@@ -81,7 +81,7 @@
     "  margin-bottom: 18px !important;",
     "}",
 
-    /* 輸入框 / 下拉選單 / 文字區(MD3 outlined text field 風格) */
+    /* outlined 欄位 */
     ".form-area .form-control {",
     "  background: var(--md-sys-color-surface-container-lowest) !important;",
     "  border: 1.5px solid var(--md-sys-color-outline) !important;",
@@ -115,13 +115,13 @@
     "  resize: vertical;",
     "}",
 
-    /* 驗證碼區塊 */
+    /* 驗證碼 */
     "#ContentPlaceHolder1_PanelvCode img#ContentPlaceHolder1_checkCode {",
     "  border-radius: var(--md-sys-shape-corner-small) !important;",
     "  border: 1px solid var(--md-sys-color-outline-variant) !important;",
     "}",
 
-    /* 送出按鈕(MD3 filled button) */
+    /* filled 按鈕 */
     ".form-area .btn.btn-primary, .form-area input[type=submit]#submit1 {",
     "  background: var(--md-sys-color-primary) !important;",
     "  color: var(--md-sys-color-on-primary) !important;",
@@ -140,7 +140,7 @@
     "  cursor: pointer;",
     "}",
 
-    /* 上方提醒事項與連結按鈕(輕度套用) */
+    /* 提醒、連結 */
     "div[style*='font-size:2rem'] {",
     "  background: var(--md-sys-color-surface-container) !important;",
     "  color: var(--md-sys-color-on-surface) !important;",

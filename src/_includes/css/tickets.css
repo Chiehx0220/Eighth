@@ -1,0 +1,101 @@
+/* 票券 */
+
+.tickets {
+  display: grid;
+  gap: 14px;
+}
+
+.ticket {
+  display: flex;
+  filter: drop-shadow(0 8px 9px var(--ticket-shadow));
+}
+
+/* 群組色 */
+.ticket--stay { --tint: var(--stay-tint); --tone: var(--stay-tone); }
+.ticket--help { --tint: var(--help-tint); --tone: var(--help-tone); }
+.ticket--say { --tint: var(--say-tint); --tone: var(--say-tone); }
+
+/* 票根 */
+
+.ticket__stub {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: min(3rem, 52px);
+  margin: 0;
+  padding: 8px 0;
+  border-radius: 16px 0 0 16px;
+  background: var(--grain) var(--tint);
+  color: var(--tone);
+  font-family: var(--font-display);
+  font-size: min(0.83rem, 18px);
+  line-height: normal;
+  letter-spacing: 0.28em;
+  writing-mode: vertical-rl;
+}
+
+/* 拉丁字側排 */
+:root:not(:lang(zh)) .ticket__stub span {
+  rotate: 180deg;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+}
+
+/* 票列 */
+
+.ticket__body {
+  flex: 1;
+  min-width: 0;
+  border-radius: 0 16px 16px 0;
+  background: var(--grain) var(--paper);
+}
+
+.ticket-row {
+  position: relative;
+  display: grid;
+  /* 大字級上限 */
+  grid-template-columns: min(1.45rem, 28px) minmax(0, 1fr) 7px;
+  align-items: center;
+  column-gap: min(0.78rem, 12px);
+  min-height: 3.2rem;
+  padding: 0 min(1rem, 16px);
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: break-word;
+}
+
+.ticket-row--first { padding-top: 6px; }
+.ticket-row--last { padding-bottom: 6px; }
+
+.ticket-row:hover { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+
+.ticket-row:focus-visible {
+  outline: 2px solid var(--tone);
+  outline-offset: -4px;
+}
+
+.ticket-row__icon {
+  width: min(1.45rem, 28px);
+  height: min(1.45rem, 28px);
+  fill: none;
+  stroke: var(--tone);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ticket-row__text b,
+.ticket-row__text small {
+  display: block;
+}
+
+.ticket-row__text b { font-size: 1rem; line-height: 1.35; }
+.ticket-row__text small { font-size: 0.7rem; line-height: 1.6; color: var(--ink-soft); }
+
+.ticket-row__chevron {
+  width: 7px;
+  height: 7px;
+  border: solid var(--ink-soft);
+  border-width: 1.5px 1.5px 0 0;
+  rotate: 45deg;
+}

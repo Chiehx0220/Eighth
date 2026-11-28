@@ -1,0 +1,12 @@
+/* 餐費欄 */
+
+.meal__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.meal__coupons { display: flex; flex-wrap: wrap; background: none; }
+.meal__coupons > .coupon { flex: 1 1 5.5rem; padding: 14px 6px 16px; text-align: center; }
+.coupon__name { font-weight: 700; font-size: 0.9rem; }
+.coupon__price { display: block; margin: 6px 0 2px; font-size: 1.7rem; color: var(--tone); }
+.coupon__price small { font-size: 0.7rem; margin-right: 1px; }
+.coupon__time { font-size: 0.72rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; line-height: 1.35; }
+
+.shop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.shop__name { font-weight: 700; }

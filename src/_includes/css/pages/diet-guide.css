@@ -1,0 +1,19 @@
+/* 飲食階段 */
+
+.jump { display: flex; flex-wrap: wrap; gap: 6px; }
+.jump a { border-color: color-mix(in srgb, var(--on-board) 30%, transparent); text-decoration: none; }
+
+.stage__head { display: flex; align-items: center; gap: 14px; }
+.stage__head .material-symbols-outlined { font-size: 34px; }
+.stage__head h2 { font-size: 1.3rem; }
+.stage__head p { font-size: 0.72rem; }
+/* 濃稠度量尺 */
+.thickness { display: flex; gap: 4px; margin-top: 14px; }
+.thickness i { flex: 1; height: 7px; border-radius: 7px; background: color-mix(in srgb, currentColor 20%, transparent); }
+.thickness i.is-on { background: currentColor; }
+
+.stage__desc { font-size: 0.9rem; }
+.stage__info { margin-top: 8px; }
+.stage__info dt { font-weight: 700; font-size: 0.85rem; color: var(--tone); }
+.stage__info dd { font-size: 0.85rem; }
+.stage__foods { display: flex; flex-wrap: wrap; gap: 6px; }
