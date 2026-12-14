@@ -37,10 +37,13 @@ module.exports = function (eleventyConfig) {
         fs.writeFileSync(cssPath, output.styles);
       }
 
-      const jsPath = path.join(dir.output, "assets/js/main.js");
-      if (fs.existsSync(jsPath)) {
-        const result = await minifyJs(fs.readFileSync(jsPath, "utf8"));
-        fs.writeFileSync(jsPath, result.code);
+      const jsDir = path.join(dir.output, "assets/js");
+      for (const name of fs.readdirSync(jsDir, { recursive: true })) {
+        const jsPath = path.join(jsDir, name);
+        if (name.endsWith(".js") && name !== "i18n.js") {
+          const result = await minifyJs(fs.readFileSync(jsPath, "utf8"));
+          fs.writeFileSync(jsPath, result.code);
+        }
       }
     });
   }
@@ -61,9 +64,7 @@ module.exports = function (eleventyConfig) {
     return (beds || []).filter((bed) => !bed.occupied).length;
   });
 
-  // Bed numbers skip 4 (unlucky number convention): a room's 4th bed is
-  // labeled "-5", not "-4". Bed labels are derived from the room number
-  // instead of being entered manually in the CMS.
+  /* 床號跳 4 */
   function bedNumber(i) {
     return i >= 4 ? i + 1 : i;
   }
@@ -82,8 +83,7 @@ module.exports = function (eleventyConfig) {
     return (rooms || []).flatMap((room) => roomBeds(room));
   });
 
-  // Room-upgrade applications ask for the patient's *current* bed, so the
-  // picker excludes beds belonging to the room type being applied for.
+  /* 排除目標房型 */
   eleventyConfig.addFilter("bedLabelsExcluding", function (roomsData, excludeType) {
     const groups = [
       { type: "單人房", beds: (roomsData.single_room_beds || []).map((bed) => bed.label) },
