@@ -13,7 +13,7 @@ export default {
       return handleAuth(url, env);
     }
     if (url.pathname === "/callback") {
-      return handleCallback(url, env);
+      return handleCallback(request, url, env);
     }
 
     if (url.pathname === "/applications") {
@@ -215,18 +215,31 @@ async function handleSaveBedStatus(request, env) {
   return jsonResponse({ ok: true });
 }
 
+const STATE_COOKIE = "oauth_state";
+
+function stateCookie(value, maxAge) {
+  return `${STATE_COOKIE}=${value}; Max-Age=${maxAge}; Path=/callback; HttpOnly; Secure; SameSite=Lax`;
+}
+
+function inline(value) {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
+
 function handleAuth(url, env) {
   const authUrl = new URL("https://github.com/login/oauth/authorize");
   authUrl.searchParams.set("client_id", env.GITHUB_CLIENT_ID);
   authUrl.searchParams.set("redirect_uri", `${url.origin}/callback`);
   authUrl.searchParams.set("scope", env.OAUTH_SCOPES || "repo,user");
-  return Response.redirect(authUrl.toString(), 302);
+  const state = crypto.randomUUID();
+  authUrl.searchParams.set("state", state);
+  return new Response(null, { status: 302, headers: { Location: authUrl.toString(), "Set-Cookie": stateCookie(state, 600) } });
 }
 
-async function handleCallback(url, env) {
+async function handleCallback(request, url, env) {
   const code = url.searchParams.get("code");
-  if (!code) {
-    return new Response("Missing code", { status: 400 });
+  const state = url.searchParams.get("state");
+  if (!code || !state || !(request.headers.get("Cookie") || "").includes(`${STATE_COOKIE}=${state}`)) {
+    return new Response("Invalid OAuth state", { status: 400 });
   }
 
   const tokenRes = await fetch("https://github.com/login/oauth/access_token", {
@@ -246,21 +259,24 @@ async function handleCallback(url, env) {
 
   const payload = JSON.stringify({ token: tokenData.access_token, provider: "github" });
 
-  const html = `<!DOCTYPE html><html><body>
-<script>
-(function() {
-  function receiveMessage(message) {
-    window.opener.postMessage(
-      'authorization:github:success:${payload}',
-      message.origin
-    );
-    window.removeEventListener('message', receiveMessage, false);
+  /* 權杖僅回傳白名單來源 */
+  const origins = (env.ALLOWED_ORIGINS || "").split(",").map((origin) => origin.trim()).filter(Boolean);
+  const message = "authorization:github:success:" + payload;
+  const html = `<!DOCTYPE html><html><body><script>
+(function () {
+  var origins = ${inline(origins)};
+  if (!window.opener) return;
+  function reply(event) {
+    if (event.source !== window.opener || origins.indexOf(event.origin) === -1) return;
+    window.removeEventListener("message", reply);
+    window.opener.postMessage(${inline(message)}, event.origin);
   }
-  window.addEventListener('message', receiveMessage, false);
-  window.opener.postMessage('authorizing:github', '*');
+  window.addEventListener("message", reply);
+  origins.forEach(function (origin) { window.opener.postMessage("authorizing:github", origin); });
 })();
-</script>
-</body></html>`;
+</script></body></html>`;
 
-  return new Response(html, { headers: { "Content-Type": "text/html;charset=UTF-8" } });
+  return new Response(html, {
+    headers: { "Content-Type": "text/html;charset=UTF-8", "Cache-Control": "no-store", "Set-Cookie": stateCookie("", 0) },
+  });
 }

@@ -4,6 +4,7 @@ compatibility_date = "2026-08-01"
 
 [vars]
 OAUTH_SCOPES = "repo,user"
+ALLOWED_ORIGINS = "https://chiehx0220.github.io"
 
 [[kv_namespaces]]
 binding = "APPLICATIONS"
