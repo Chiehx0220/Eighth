@@ -2,31 +2,43 @@
 layout: layouts/base.njk
 title: "探病/會客"
 permalink: /visiting/
+scripts: [visiting]
 ---
-<h1>探病/會客規定</h1>
-<p>會客時間:{{ visiting.hours }}</p>
-<ul class="rules-list">
-  {% for rule in visiting.rules %}
-  <li>{{ rule }}</li>
-  {% endfor %}
-</ul>
+<section class="slip">
+  <header class="leaf leaf--tint pass__head">
+    <h2>會客時間</h2>
+    <span class="material-symbols-outlined" aria-hidden="true">badge</span>
+  </header>
+  <div class="leaf hours">
+    {# 時段切分 #}
+    {% for slot in visiting.hours.split("、") %}
+    {% set parts = slot.split(" ") %}
+    <div>
+      {% if parts.length == 2 %}<span>{{ parts[0] }}</span><b class="figure">{{ parts[1] }}</b>{% else %}<b class="figure">{{ slot }}</b>{% endif %}
+    </div>
+    {% endfor %}
+  </div>
+  <div class="perf"></div>
+  <ul class="leaf lines rules">
+    {% for rule in visiting.rules %}<li>{{ rule }}</li>{% endfor %}
+  </ul>
+</section>
 
-<h2>請假規定</h2>
-<p>{{ visiting.leave_intro }}</p>
-<ul class="rules-list">
-  {% for rule in visiting.leave_rules %}
-  <li>{{ rule }}</li>
-  {% endfor %}
-</ul>
+<section class="slip">
+  <div class="leaf">
+    <h2 class="form-head"><span class="material-symbols-outlined" aria-hidden="true">assignment</span>請假規定</h2>
+    <p class="form-intro soft">{{ visiting.leave_intro }}</p>
+    <ul class="lines rules">
+      {% for rule in visiting.leave_rules %}<li>{{ rule }}</li>{% endfor %}
+    </ul>
+  </div>
+</section>
 
-<dialog id="visitor-registration-dialog" class="m3-dialog">
-  <h2 class="m3-dialog__title">陪探病人員實名登記</h2>
-  <p class="m3-dialog__subtitle">依規定,陪病/探病人員需完成實名登記後才能入院陪探病。請點選下方按鈕前往登記系統填寫。</p>
-  <div class="m3-dialog__actions">
+<dialog id="visitor-registration-dialog" class="sheet">
+  <h2 class="sheet__title">陪探病人員實名登記</h2>
+  <p class="sheet__subtitle">依規定,陪病/探病人員需完成實名登記後才能入院陪探病。請點選下方按鈕前往登記系統填寫。</p>
+  <div class="sheet__actions">
     <button type="button" class="btn btn--text" id="visitor-registration-dismiss">稍後再說</button>
-    <a href="{{ site.visitor_registration_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--filled" id="visitor-registration-link">
-      前往實名登記
-      <span class="material-symbols-outlined" aria-hidden="true">open_in_new</span>
-    </a>
+    <a href="{{ site.visitor_registration_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--solid" id="visitor-registration-link">前往實名登記</a>
   </div>
 </dialog>

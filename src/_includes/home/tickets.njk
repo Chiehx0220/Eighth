@@ -1,0 +1,21 @@
+{#- 票券模板 -#}
+{% from "home/ticket-icons.njk" import icon %}
+<div class="tickets">
+  {% for group in ticketGroups %}
+  <section class="ticket ticket--{{ group.tone or group.id }}">
+    <h2 class="ticket__stub"><span data-i18n="group.{{ group.id }}">{{ group.name }}</span></h2>
+    <div class="ticket__body">
+      {% for entry in group.entries %}
+      <a class="ticket-row{% if loop.first %} ticket-row--first{% endif %}{% if loop.last %} ticket-row--last{% endif %}" href="{{ entry.url | url }}">
+        {{ icon(entry.icon or entry.id) | safe }}
+        <span class="ticket-row__text">
+          <b data-i18n="{{ entry.key or ('home.' + entry.id) }}">{{ entry.title }}</b>
+          <small data-i18n="{{ (entry.key + 'Desc') if entry.key else ('home.' + entry.id + 'Desc') }}">{{ entry.desc }}</small>
+        </span>
+        <i class="ticket-row__chevron" aria-hidden="true"></i>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+  {% endfor %}
+</div>

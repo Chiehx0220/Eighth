@@ -1,0 +1,12 @@
+<div class="scene" aria-hidden="true">
+  <svg class="scene__hills" viewBox="0 0 390 90" preserveAspectRatio="none">
+    <path class="scene__far" d="M0 54L72 12q9-6 19 1l48 33 52-35q10-6 20 1l66 45 48-28q10-5 19 1l46 30V90H0Z"/>
+    <path class="scene__mid" d="M0 62C70 34 150 78 240 50S340 42 390 54V90H0Z"/>
+    <path class="scene__ground" d="M0 82C110 62 250 94 390 70V91H0Z"/>
+  </svg>
+  <svg class="scene__cloud" viewBox="0 0 84 34"><path d="M10 33a11 11 0 0 1 16-20a17 17 0 0 1 31 2a10 10 0 0 1 13 18z"/></svg>
+  <span class="scene__sun"></span>
+  {% for side in ["left", "far", "right"] %}
+  <svg class="scene__pine scene__pine--{{ side }}" viewBox="0 0 26 44"><path d="M11 36h4v8h-4zM0 36L13 14l13 22zM3 22L13 0l10 22z"/></svg>
+  {% endfor %}
+</div>

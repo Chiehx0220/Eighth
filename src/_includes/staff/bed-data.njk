@@ -1,0 +1,11 @@
+  <script type="application/json" id="bed-structure-data">
+    {
+      "single_room_beds": {{ rooms.single_room_beds | pluckLabel | dump | safe }},
+      "double_room_beds": {{ rooms.double_room_beds | pluckRoom | dump | safe }},
+      "insured_quad_room_beds": {{ rooms.insured_quad_room_beds | pluckRoom | dump | safe }},
+      "insured_double_room_beds": {{ rooms.insured_double_room_beds | pluckRoom | dump | safe }}
+    }
+  </script>
+  <script type="application/json" id="doctors-data">
+    {{ doctors.departments | dump | safe }}
+  </script>

@@ -1,0 +1,35 @@
+# 首頁票券
+groups:
+  - id: stay
+    name: 住院中
+    entries:
+      - { id: dining, url: /dining/, title: 飲食, desc: 供餐時間・餐費・衛教 }
+      - { id: rooms, url: /rooms/, title: 換病房, desc: 單人・雙人房 }
+      - { id: price, url: /self-pay/, title: 查價格, desc: 自費品項 }
+      - { id: ward, url: /wards/, title: 病房介紹, desc: 認識 8 樓 }
+  - id: help
+    name: 需要幫忙
+    entries:
+      - { id: visit, url: /visiting/, title: 探病・外出, desc: 會客時間與請假 }
+      - { id: partners, url: /partners/, title: 合作廠商, desc: 看護與剪髮 }
+      - { id: out, url: /discharge/, title: 準備出院, desc: 流程・證明 }
+  - id: say
+    name: 想跟醫院說
+    entries:
+      - { id: complain, url: /suggest/, title: 投訴反映, desc: 遇到不便, key: complain }
+      - { id: thanks, url: /suggest/, title: 感謝函, desc: 謝謝醫護, key: thanks }
+
+# 員工票券
+staff:
+  - id: work
+    tone: stay
+    name: 病房作業
+    entries:
+      - {id: beds, icon: rooms, url: /beds/, title: 床位一覽, desc: 占用狀態與待排申請}
+      - {id: preadmit, icon: out, url: /beds/pre-admit/, title: 預入病患卡床, desc: 給醫師與其他單位預留床位}
+  - id: misc
+    tone: help
+    name: 其他
+    entries:
+      - {id: cms, icon: ward, url: /admin/, title: 內容管理後台, desc: 編輯網站內容}
+      - {id: tips, icon: price, url: /staff/secret/, title: 密技, desc: 敬請期待}

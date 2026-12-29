@@ -2,71 +2,64 @@
 layout: layouts/base.njk
 title: "自費項目"
 permalink: /self-pay/
+scripts: [self-pay]
 ---
-<h1>自費項目</h1>
-{% if selfpay.disclaimer %}
-<p class="price-table-disclaimer">{{ selfpay.disclaimer }}</p>
-{% endif %}
-
-<nav class="section-jump" aria-label="快速跳到分類">
+<div class="cats" role="group" aria-label="分類">
   {% for group in selfpay.groups %}
-  <a href="#cat-{{ loop.index0 }}" class="m3-chip m3-chip--outline">{{ group.category }}</a>
+  <button type="button" class="cat-tab" data-cat="{{ loop.index0 }}" aria-pressed="false">
+    <span class="material-symbols-outlined" aria-hidden="true">{{ group.icon or "category" }}</span>
+    <span>{{ group.category }}</span>
+  </button>
   {% endfor %}
-</nav>
+</div>
 
-{% for group in selfpay.groups %}
-{% set groupIndex = loop.index0 %}
-<section class="price-section" id="cat-{{ groupIndex }}">
-  <div class="price-section__head">
-    {% if group.icon %}
-    <span class="price-section__icon material-symbols-outlined" aria-hidden="true">{{ group.icon }}</span>
-    {% endif %}
-    <h2 class="price-section__title">{{ group.category }}</h2>
-  </div>
-  <table class="price-table">
-    <thead>
-      <tr><th>項目</th><th class="price-table__price-col">價格</th><th>單位</th></tr>
-    </thead>
-    <tbody>
-      {% for item in group.items %}
-      <tr>
-        <td data-label="項目">
-          {{ item.name }}
+<div class="receipt">
+  <div class="receipt__paper">
+    <label class="receipt__search">
+      <span class="material-symbols-outlined" aria-hidden="true">search</span>
+      <input type="search" id="price-search" placeholder="輸入品項名稱" aria-label="搜尋品項" autocomplete="off">
+    </label>
+
+    {% for group in selfpay.groups %}
+    {% set groupIndex = loop.index0 %}
+    <section class="price-group" data-cat="{{ groupIndex }}">
+      <h2 class="price-group__title">{{ group.category }}</h2>
+      <ul>
+        {% for item in group.items %}
+        <li class="price-item" data-name="{{ item.name }}">
+          <span class="price-item__name">{{ item.name }}{% if item.images and item.images.length %}<button type="button" class="price-item__photo" data-name="{{ item.name }}" data-target="item-images-{{ groupIndex }}-{{ loop.index0 }}" aria-label="查看「{{ item.name }}」參考圖片"><span class="material-symbols-outlined" aria-hidden="true">photo_camera</span></button>{% endif %}</span>
+          <span class="price-item__dots" aria-hidden="true"></span>
+          <span class="price-item__price"><b>{{ item.price }}</b>元／{{ item.unit }}</span>
           {% if item.images and item.images.length %}
-          <button type="button" class="price-table__image-btn" data-name="{{ item.name }}" data-target="item-images-{{ groupIndex }}-{{ loop.index0 }}" aria-label="查看「{{ item.name }}」參考圖片">
-            <span class="material-symbols-outlined" aria-hidden="true">image</span>
-          </button>
           <template id="item-images-{{ groupIndex }}-{{ loop.index0 }}">
-            <div class="item-image-dialog__track">
+            <div class="gallery__track">
               {% for src in item.images %}
-              <img src="{{ src | url }}" alt="{{ item.name }}參考圖片{{ loop.index }}" class="item-image-dialog__photo">
+              <img src="{{ src | url }}" alt="{{ item.name }}參考圖片{{ loop.index }}" class="gallery__photo">
               {% endfor %}
             </div>
             {% if item.images.length > 1 %}
-            <div class="item-image-dialog__dots">
+            <div class="gallery__dots">
               {% for src in item.images %}
-              <button type="button" class="item-image-dialog__dot{% if loop.first %} is-active{% endif %}" aria-label="第 {{ loop.index }} 張圖片"></button>
+              <button type="button" class="gallery__dot{% if loop.first %} is-active{% endif %}" aria-label="第 {{ loop.index }} 張圖片"></button>
               {% endfor %}
             </div>
             {% endif %}
           </template>
           {% endif %}
-        </td>
-        <td data-label="價格" class="price-table__price-cell">NT$ {{ item.price }}</td>
-        <td data-label="單位">{{ item.unit }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-</section>
-{% endfor %}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+    {% endfor %}
+    <p class="receipt__empty" id="price-empty" hidden>找不到這個品項,請洽護理站。</p>
+    {% if selfpay.disclaimer %}<p class="receipt__note soft">{{ selfpay.disclaimer }}</p>{% endif %}
+  </div>
+</div>
 
-<dialog id="item-image-dialog" class="m3-dialog">
-  <div class="m3-dialog__form">
-    <h2 class="m3-dialog__title" id="item-image-title"></h2>
-    <div id="item-image-body" class="item-image-dialog__body"></div>
-    <div class="m3-dialog__actions">
-      <button type="button" class="btn btn--text" id="item-image-close">關閉</button>
-    </div>
+<dialog id="item-image-dialog" class="sheet">
+  <h2 class="sheet__title" id="item-image-title"></h2>
+  <div id="item-image-body"></div>
+  <div class="sheet__actions">
+    <button type="button" class="btn btn--text" id="item-image-close">關閉</button>
   </div>
 </dialog>

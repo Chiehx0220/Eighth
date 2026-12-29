@@ -1,0 +1,17 @@
+{% macro confirmDialog(id, title, action) %}
+<dialog id="{{ id }}-dialog" class="sheet">
+  <form id="{{ id }}-form" class="sheet__form" novalidate>
+    <h2 class="sheet__title">{{ title }}</h2>
+    <p class="sheet__subtitle" id="{{ id }}-summary"></p>
+    <div class="field">
+      <label for="{{ id }}-input">員工號</label>
+      <input type="text" id="{{ id }}-input" class="field__input" inputmode="numeric" autocomplete="off" required>
+    </div>
+    <p class="form-error" id="{{ id }}-error" hidden>員工號錯誤,請重新輸入。</p>
+    <div class="sheet__actions">
+      <button type="button" class="btn btn--text" id="{{ id }}-cancel">取消</button>
+      <button type="submit" class="btn btn--solid">{{ action }}</button>
+    </div>
+  </form>
+</dialog>
+{% endmacro %}

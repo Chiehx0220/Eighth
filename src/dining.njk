@@ -3,54 +3,48 @@ layout: layouts/base.njk
 title: "飲食相關"
 permalink: /dining/
 ---
-<h1>飲食相關</h1>
-
-<a href="{{ '/dining/diet-guide/' | url }}" class="content-link-card">
-  <span class="content-link-card__icon material-symbols-outlined" aria-hidden="true">restaurant_menu</span>
-  <span class="content-link-card__text">
-    <span class="content-link-card__title">飲食衛教</span>
-    <span class="content-link-card__desc">手術恢復、腸胃檢查、牙口調整——依身體狀況分階段調整的飲食質地說明</span>
+<a href="{{ '/dining/diet-guide/' | url }}" class="slip" style="display:block;text-decoration:none">
+  <span class="leaf leaf--tint" style="display:flex;align-items:center;gap:14px">
+    <span class="material-symbols-outlined" aria-hidden="true">restaurant_menu</span>
+    <span><b>飲食衛教</b><br><span style="font-size:.78rem">手術恢復、腸胃檢查、牙口調整時怎麼吃</span></span>
+    <span class="material-symbols-outlined" aria-hidden="true" style="margin-left:auto">chevron_right</span>
   </span>
-  <span class="content-link-card__arrow material-symbols-outlined" aria-hidden="true">arrow_forward</span>
 </a>
 
 {% set place = dining.mealService %}
-<div class="ward-block">
-  <h2>{{ place.name }}</h2>
-  {% if place.note %}<p class="ward-block__note">{{ place.note }}</p>{% endif %}
-  {% for group in place.groups %}
-  {% if group.name %}<h3>{{ group.name }}</h3>{% endif %}
-  {% set hasTime = group.items[0].time %}
-  <table class="price-table">
-    <thead>
-      <tr>
-        <th></th>
-        {% if hasTime %}<th>供餐時間</th>{% else %}<th>說明</th>{% endif %}
-        <th>價格</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for item in group.items %}
-      <tr>
-        <td data-label="">{{ item.name }}</td>
-        {% if hasTime %}<td data-label="供餐時間">{{ item.time }}</td>{% else %}<td data-label="說明">{{ item.note }}</td>{% endif %}
-        <td data-label="價格">NT$ {{ item.price }}</td>
-      </tr>
-      {% endfor %}
-    </tbody>
-  </table>
-  {% endfor %}
-</div>
+<h2 class="section-title">{{ place.name }}</h2>
+{% if place.note %}<p class="lede">{{ place.note }}</p>{% endif %}
+
+{% for group in place.groups %}
+<section class="slip meal">
+  <header class="leaf leaf--tint meal__head">
+    <h3>{{ group.name or place.name }}</h3>
+  </header>
+  <div class="perf"></div>
+  <ul class="meal__coupons">
+    {% for item in group.items %}
+    {% if not loop.first %}<li class="perf--v perf" aria-hidden="true"></li>{% endif %}
+    <li class="leaf coupon">
+      <p class="coupon__name">{{ item.name }}</p>
+      <b class="figure coupon__price"><small>$</small>{{ item.price }}</b>
+      <p class="coupon__time">{{ item.time or item.note }}</p>
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
 
 {% if dining.otherShops.list.length %}
-<div class="ward-block">
-  <h2>{{ dining.otherShops.name }}</h2>
-  <ul class="shop-list">
+<h2 class="section-title">{{ dining.otherShops.name }}</h2>
+<div class="slip">
+  <ul class="leaf lines">
     {% for shop in dining.otherShops.list %}
-    <li class="shop-list__item">
-      <p class="shop-list__name">{{ shop.name }}</p>
-      {% if shop.location %}<p class="shop-list__location">位置:{{ shop.location }}</p>{% endif %}
-      <p class="shop-list__sells">{{ shop.sells }}</p>
+    <li class="shop">
+      <div>
+        <p class="shop__name">{{ shop.name }}</p>
+        <p class="soft">{{ shop.sells }}</p>
+      </div>
+      {% if shop.location %}<span class="chip chip--tint">{{ shop.location }}</span>{% endif %}
     </li>
     {% endfor %}
   </ul>
