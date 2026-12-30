@@ -1,27 +1,27 @@
 discharge_flow:
-  - 於病床等候護理站通知。
-  - 至護理站向書記領取帳單、出院帶藥單及門診回診單
-  - 攜健保卡及相關優惠證件至住出院服務中心辦理繳費 取得醫療費用收據。
-  - 至病房藥局領取出院帶藥。
+  - { zh: "於病床等候護理站通知。", en: "Wait at your bed until the nursing station calls you.", id: "Tunggu di tempat tidur sampai diberi tahu perawat.", vi: "Chờ tại giường đến khi trạm điều dưỡng thông báo." }
+  - { zh: "至護理站向書記領取帳單、出院帶藥單及門診回診單。", en: "Collect your bill, discharge prescription and follow-up appointment slip from the clerk at the nursing station.", id: "Ambil tagihan, resep pulang, dan jadwal kontrol dari petugas administrasi di pos perawat.", vi: "Đến trạm điều dưỡng nhận hóa đơn, đơn thuốc ra viện và phiếu tái khám." }
+  - { zh: "攜健保卡及相關優惠證件至住出院服務中心辦理繳費,取得醫療費用收據。", en: "Take your health insurance card and any discount documents to the Admission and Discharge Center, pay, and get the receipt.", id: "Bawa kartu asuransi kesehatan dan dokumen potongan biaya ke Pusat Layanan Rawat Inap, bayar, dan ambil kuitansi.", vi: "Mang thẻ bảo hiểm y tế và giấy tờ ưu đãi đến Trung tâm nhập - xuất viện để thanh toán và lấy biên lai." }
+  - { zh: "至病房藥局領取出院帶藥。", en: "Pick up your discharge medicine at the ward pharmacy.", id: "Ambil obat pulang di apotek bangsal.", vi: "Nhận thuốc ra viện tại nhà thuốc của khu bệnh." }
 certificate_rules:
   - icon: schedule
-    title: 一般申請
-    desc: 請於前一日告知護理人員,以便安排醫師開立。
+    title: { zh: "一般申請", en: "Standard request", id: "Permohonan biasa", vi: "Đăng ký thông thường" }
+    desc: { zh: "請於前一日告知護理人員,以便安排醫師開立。", en: "Tell a nurse one day in advance so a doctor can prepare it.", id: "Beri tahu perawat sehari sebelumnya agar dokter dapat menyiapkannya.", vi: "Báo điều dưỡng trước một ngày để bác sĩ cấp giấy." }
   - icon: payments
-    title: 費用
-    desc: 第一份 100 元,第二份起每份 50 元。
+    title: { zh: "費用", en: "Fees", id: "Biaya", vi: "Chi phí" }
+    desc: { zh: "第一份 100 元,第二份起每份 50 元。", en: "100 NTD for the first copy, 50 NTD for each additional copy.", id: "100 NTD untuk salinan pertama, 50 NTD per salinan tambahan.", vi: "Bản đầu 100 Đài tệ, mỗi bản thêm 50 Đài tệ." }
   - icon: content_copy
-    title: 需要多份證明
-    desc: 請先告知病房書記,辦理完出院手續後即可取得。
+    title: { zh: "需要多份證明", en: "Extra copies", id: "Butuh beberapa salinan", vi: "Cần nhiều bản" }
+    desc: { zh: "請先告知病房書記,辦理完出院手續後即可取得。", en: "Tell the ward clerk first; you can collect them after completing discharge.", id: "Beri tahu petugas administrasi; diambil setelah urusan pulang selesai.", vi: "Báo thư ký khu bệnh trước; nhận sau khi làm xong thủ tục ra viện." }
   - icon: work
-    title: 勞工傷病診斷證明
-    desc: 請告知主治醫師或護理師,由醫師開具。
+    title: { zh: "勞工傷病診斷證明", en: "Labor injury or illness certificate", id: "Surat keterangan sakit untuk pekerja", vi: "Giấy chẩn đoán thương bệnh lao động" }
+    desc: { zh: "請告知主治醫師或護理師,由醫師開具。", en: "Tell your attending doctor or nurse; the doctor issues it.", id: "Beri tahu dokter atau perawat; dokter yang menerbitkan.", vi: "Báo bác sĩ điều trị hoặc điều dưỡng; bác sĩ sẽ cấp." }
   - icon: emergency
-    title: 重大傷病證明
-    desc: 醫師開具重大傷病單後,請攜帶身分證及印章至住出院服務中心辦理。
+    title: { zh: "重大傷病證明", en: "Catastrophic illness certificate", id: "Surat penyakit berat", vi: "Giấy chứng nhận bệnh hiểm nghèo" }
+    desc: { zh: "醫師開具重大傷病單後,請攜帶身分證及印章至住出院服務中心辦理。", en: "After the doctor issues the form, take your ID and seal to the Admission and Discharge Center.", id: "Setelah dokter mengisi formulir, bawa kartu identitas dan stempel ke Pusat Layanan Rawat Inap.", vi: "Sau khi bác sĩ cấp phiếu, mang giấy tờ tùy thân và con dấu đến Trung tâm nhập - xuất viện." }
   - icon: public
-    title: 外籍人士申請
-    desc: 請提前一日告知護理人員,由醫師開具,繳費後即可取得。
+    title: { zh: "外籍人士申請", en: "For foreign nationals", id: "Untuk warga negara asing", vi: "Dành cho người nước ngoài" }
+    desc: { zh: "請提前一日告知護理人員,由醫師開具,繳費後即可取得。", en: "Tell a nurse one day in advance. The doctor issues it and you collect it after paying.", id: "Beri tahu perawat sehari sebelumnya. Dokter menerbitkan, diambil setelah membayar.", vi: "Báo điều dưỡng trước một ngày. Bác sĩ cấp, nhận sau khi đóng phí." }
   - icon: translate
-    title: 英文診斷證明書
-    desc: 需提供護照影本,繳費後 3 個工作天可取得。
+    title: { zh: "英文診斷證明書", en: "English medical certificate", id: "Surat keterangan dokter berbahasa Inggris", vi: "Giấy chẩn đoán tiếng Anh" }
+    desc: { zh: "需提供護照影本,繳費後 3 個工作天可取得。", en: "Provide a passport copy. Ready 3 working days after payment.", id: "Sertakan salinan paspor. Selesai 3 hari kerja setelah membayar.", vi: "Nộp bản sao hộ chiếu. Nhận sau 3 ngày làm việc kể từ khi đóng phí." }

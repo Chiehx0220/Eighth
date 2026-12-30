@@ -2,18 +2,20 @@
 layout: layouts/base.njk
 title: "意見信箱"
 permalink: /suggest/
+titleKey: title.suggest
 ---
+{% import "l10n.njk" as l10n %}
 <div class="envelope">
   <div class="envelope__letter">
-    <h2>填寫前先準備好</h2>
+    <h2 data-i18n="suggest.prepare">填寫前先準備好</h2>
     <ol>
-      <li>姓名、電子信箱、電話</li>
-      <li>問題類型與內容</li>
-      <li>送出時輸入頁面上的驗證碼</li>
+      <li data-i18n="suggest.item1">姓名、電子信箱、電話</li>
+      <li data-i18n="suggest.item2">問題類型與內容</li>
+      <li data-i18n="suggest.item3">送出時輸入頁面上的驗證碼</li>
     </ol>
   </div>
   <div class="envelope__pocket">
-    <a href="{{ site.suggest_box_url }}" class="btn btn--solid">前往院方意見信箱</a>
+    <a href="{{ site.suggest_box_url }}" class="btn btn--solid" data-i18n="suggest.go">前往院方意見信箱</a>
   </div>
 </div>
-<p class="lede" style="text-align:center">由院方獨立系統受理,不是本站的一部分。</p>
+<p class="lede" style="text-align:center" data-i18n="suggest.note">由院方獨立系統受理,不是本站的一部分。</p>

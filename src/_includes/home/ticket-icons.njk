@@ -1,6 +1,7 @@
 {% macro icon(id) -%}
 <svg class="ticket-row__icon" viewBox="0 0 24 24" aria-hidden="true">
 {%- if id == "dining" %}<path d="M3 12h18a9 8 0 0 1-18 0zM9 8c-2-2 1.5-2.5 0-4.5M15 8c-2-2 1.5-2.5 0-4.5"/>
+{%- elif id == "shop" %}<path d="M5 8h14l-1 12H6zM9 8V7a3 3 0 0 1 6 0v1"/>
 {%- elif id == "rooms" %}<path d="M3 6v13M3 15h18v4M21 15v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11.5" r="1.8"/>
 {%- elif id == "price" %}<path d="M4 4h8l8 8-8 8-8-8z"/><circle cx="8.5" cy="8.5" r="1.3"/>
 {%- elif id == "ward" %}<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>

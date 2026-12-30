@@ -10,3 +10,6 @@
 .certs summary::after { content: "+"; margin-left: auto; font-family: var(--font-display); font-size: 1.3rem; color: var(--ink-soft); }
 .certs details[open] summary::after { content: "−"; }
 .certs details p { padding: 6px 0 2px 36px; }
+
+/* 感謝函撕片 */
+.thanks { margin-top: 28px; text-align: center; }

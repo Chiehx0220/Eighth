@@ -1,12 +1,23 @@
-/* 餐費欄 */
+/* 撕票格:餐費 */
 
 .meal__head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
-.meal__coupons { display: flex; flex-wrap: wrap; background: none; }
-.meal__coupons > .coupon { flex: 1 1 5.5rem; padding: 14px 6px 16px; text-align: center; }
+.coupons { display: flex; flex-wrap: wrap; background: none; }
+.coupons > .coupon { flex: 1 1 5.5rem; padding: 14px 6px 16px; text-align: center; }
 .coupon__name { font-weight: 700; font-size: 0.9rem; }
-.coupon__price { display: block; margin: 6px 0 2px; font-size: 1.7rem; color: var(--tone); }
-.coupon__price small { font-size: 0.7rem; margin-right: 1px; }
-.coupon__time { font-size: 0.72rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; line-height: 1.35; }
+.coupon__figure { display: block; margin: 6px 0 2px; font-size: 1.7rem; color: var(--tone); }
+.coupon__figure small { font-size: 0.7rem; margin-right: 1px; }
+.coupon__note { font-size: 0.72rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; line-height: 1.35; }
 
-.shop { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-.shop__name { font-weight: 700; }
+/* 商店看板:logo·店名·各日時段 */
+.shops .leaf { padding: 12px 14px; }
+.shops__head,
+.shop { display: grid; grid-template-columns: 44px minmax(0, 1fr) repeat(var(--days), 3.2em); align-items: center; column-gap: 8px; }
+.shops__head h3 { grid-column: 1 / 3; margin: 0; font-size: 0.9rem; }
+.shops__head span { font-size: 0.72rem; text-align: center; white-space: nowrap; opacity: 0.8; }
+.shop__logo { width: 44px; height: 44px; border-radius: 10px; background: #fff; object-fit: contain; box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
+span.shop__logo { display: flex; align-items: center; justify-content: center; background: var(--tint); color: var(--tone); }
+.shop__name { margin: 0; font-size: 0.95rem; word-break: keep-all; }
+.shop__sells { font-size: 0.75rem; }
+.shop__time { font-size: 0.85rem; font-variant-numeric: tabular-nums; text-align: center; white-space: nowrap; color: var(--tone); }
+.shop__off { color: var(--ink-soft); }
+.page > .shop__note { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 14px; margin-top: 10px; font-size: 0.75rem; color: var(--on-board); opacity: 0.75; }

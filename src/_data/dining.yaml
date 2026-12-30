@@ -1,41 +1,26 @@
 mealService:
-  name: 院內餐
-  note: 營養室工作人員會將伙食送至您的床邊桌上;若超過供餐時間仍未收到餐點,請通知護理人員。
+  name: { zh: "院內餐", en: "Hospital meals", id: "Makanan rumah sakit", vi: "Suất ăn bệnh viện" }
+  note: { zh: "營養室工作人員會將伙食送至您的床邊桌上;若超過供餐時間仍未收到餐點,請通知護理人員。", en: "Nutrition staff bring meals to your bedside table. If your meal has not arrived after serving time, please tell a nurse.", id: "Petugas gizi mengantar makanan ke meja samping tempat tidur. Jika lewat jam makan belum datang, beri tahu perawat.", vi: "Nhân viên dinh dưỡng mang suất ăn đến bàn cạnh giường. Nếu quá giờ mà chưa nhận, xin báo điều dưỡng." }
   groups:
-    - name: 普通伙食
+    - name: { zh: "普通伙食", en: "Regular meals", id: "Makanan biasa", vi: "Suất thường" }
       items:
-        - name: 早餐
+        - name: { zh: "早餐", en: "Breakfast", id: "Sarapan", vi: "Bữa sáng" }
           time: 07:30-08:00
           price: 60
-          note: ""
-        - name: 午餐
+        - name: { zh: "午餐", en: "Lunch", id: "Makan siang", vi: "Bữa trưa" }
           time: 11:30-12:00
           price: 105
-          note: ""
-        - name: 晚餐
+        - name: { zh: "晚餐", en: "Dinner", id: "Makan malam", vi: "Bữa tối" }
           time: 16:30-17:00
           price: 105
-          note: ""
-    - name: 治療餐
+    - name: { zh: "治療餐", en: "Therapeutic meals", id: "Makanan terapi", vi: "Suất điều trị" }
       items:
-        - name: 早餐
+        - name: { zh: "早餐", en: "Breakfast", id: "Sarapan", vi: "Bữa sáng" }
           time: 07:30-08:00
           price: 70
-          note: ""
-        - name: 午餐
+        - name: { zh: "午餐", en: "Lunch", id: "Makan siang", vi: "Bữa trưa" }
           time: 11:30-12:00
           price: 115
-          note: ""
-        - name: 晚餐
+        - name: { zh: "晚餐", en: "Dinner", id: "Makan malam", vi: "Bữa tối" }
           time: 16:30-17:00
           price: 115
-          note: ""
-otherShops:
-  name: 院內其他商店
-  list:
-    - name: 維康醫療器材便利商店
-      location: 舊大樓1F
-      sells: 兼具販售醫療器材及便利商店之綜合服務
-    - name: 維康輕食吧
-      sells: 具販售簡易餐點及咖啡飲料之服務
-      location: 舊大樓1F

@@ -1,7 +1,7 @@
 list:
   - deputy_head_nurse_count: 1
     shift_night_count: 3
-    name: 航空醫學大樓 八病房
+    name: { zh: "航空醫學大樓 八病房", en: "Ward 8, Aviation Medicine Building", id: "Bangsal 8, Gedung Kedokteran Penerbangan", vi: "Khu bệnh 8, Tòa Y học Hàng không" }
     total_beds: 44
     head_nurse_count: 1
     staff_nurse_count: 17

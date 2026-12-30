@@ -2,33 +2,35 @@
 layout: layouts/base.njk
 title: "病房單位介紹"
 permalink: /wards/
+titleKey: title.wards
 ---
+{% import "l10n.njk" as l10n %}
 {% for ward in wards.list %}
 <section class="slip">
   <header class="leaf leaf--tint badge__head">
-    <h2>{{ ward.name }}</h2>
-    <p>{{ ward.total_beds }} 床(滿床)</p>
+    <h2 {{ l10n.text(ward.name) }}>{{ ward.name.zh }}</h2>
+    <p data-i18n="wards.beds" data-i18n-vars='{"n":{{ ward.total_beds }}}'>共 {{ ward.total_beds }} 床</p>
   </header>
   <div class="leaf">
     <ul class="crew">
-      <li><b class="figure">{{ ward.head_nurse_count }}</b><span>護理長</span></li>
-      <li><b class="figure">{{ ward.deputy_head_nurse_count }}</b><span>副護理長</span></li>
-      <li><b class="figure">{{ ward.staff_nurse_count }}</b><span>護理師</span></li>
+      <li><b class="figure">{{ ward.head_nurse_count }}</b><span data-i18n="wards.head">護理長</span></li>
+      <li><b class="figure">{{ ward.deputy_head_nurse_count }}</b><span data-i18n="wards.deputy">副護理長</span></li>
+      <li><b class="figure">{{ ward.staff_nurse_count }}</b><span data-i18n="wards.staff">護理師</span></li>
     </ul>
   </div>
   <div class="perf"></div>
-  <p class="leaf soft">副護理長亦排入班表,與護理師共同照護病患。</p>
+  <p class="leaf soft" data-i18n="wards.note">副護理長亦排入班表,與護理師共同照護病患。</p>
 </section>
 
-<h2 class="section-title">三班人力與護病比</h2>
+<h2 class="section-title" data-i18n="wards.shifts">三班人力與護病比</h2>
 <div class="slip">
   <ul class="leaf lines">
-    {% for shift in [["白班", "light_mode", ward.shift_day_count], ["小夜", "wb_twilight", ward.shift_evening_count], ["大夜", "nights_stay", ward.shift_night_count]] %}
+    {% for shift in [["白班", "light_mode", ward.shift_day_count, "wards.day"], ["小夜", "wb_twilight", ward.shift_evening_count, "wards.evening"], ["大夜", "nights_stay", ward.shift_night_count, "wards.night"]] %}
     {% set patients = (ward.total_beds / shift[2]) | round %}
     <li>
       <p class="shift__head">
         <span class="material-symbols-outlined" aria-hidden="true">{{ shift[1] }}</span>
-        {{ shift[0] }} {{ shift[2] }} 人
+        <span data-i18n="{{ shift[3] }}" data-i18n-vars='{"n":{{ shift[2] }}}'>{{ shift[0] }} {{ shift[2] }} 人</span>
         <b class="figure">1 : {{ patients }}</b>
       </p>
       <p class="ratio" aria-hidden="true"><i></i>{% for n in range(0, patients) %}<i></i>{% endfor %}</p>
@@ -36,7 +38,7 @@ permalink: /wards/
     {% endfor %}
   </ul>
 </div>
-<p class="lede">大圓是一位護理師,小點是照顧的病人。以 {{ ward.total_beds }} 床÷各班人數估算,實際依當日住院狀況而定。</p>
+<p class="lede" data-i18n="wards.legend" data-i18n-vars='{"n":{{ ward.total_beds }}}'>大圓是一位護理師,小點是照顧的病人。以 {{ ward.total_beds }} 床÷各班人數估算,實際依當日住院狀況而定。</p>
 {% endfor %}
 
-<a href="{{ '/rooms/' | url }}" class="btn btn--board btn--wide">查看單人房/雙人房</a>
+<a href="{{ '/rooms/' | url }}" class="btn btn--board btn--wide" data-i18n="wards.rooms">查看單人房/雙人房</a>

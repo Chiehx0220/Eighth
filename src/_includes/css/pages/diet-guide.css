@@ -17,3 +17,5 @@
 .stage__info dt { font-weight: 700; font-size: 0.85rem; color: var(--tone); }
 .stage__info dd { font-size: 0.85rem; }
 .stage__foods { display: flex; flex-wrap: wrap; gap: 6px; }
+/* en:副標重複標題 */
+html[lang="en"] .stage__sub { display: none; }

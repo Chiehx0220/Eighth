@@ -2,13 +2,15 @@
 layout: layouts/base.njk
 title: "換病房"
 permalink: /rooms/
-scripts: [rooms]
+pageScript: rooms
+titleKey: title.rooms
 ---
-<p class="lede">各房型目前的價格、照片與空床狀態。點「申請」填寫資料,護理站收到後安排。</p>
+{% import "l10n.njk" as l10n %}
+<p class="lede" data-i18n="rooms.lede">各房型目前的價格、照片與空床狀態。點「申請」填寫資料,護理站收到後安排。</p>
 
-<div class="tabs" role="group" aria-label="房型">
+<div class="tabs" role="group" aria-label="房型" data-i18n-aria="rooms.type">
   {% for photo in rooms.photos %}
-  <button type="button" data-room-tab="{{ photo.type }}" aria-pressed="{% if loop.last %}true{% else %}false{% endif %}">{{ photo.type }}</button>
+  <button type="button" data-room-tab="{{ photo.type }}" aria-pressed="{% if loop.last %}true{% else %}false{% endif %}" {{ l10n.text(photo.label) }}>{{ photo.label.zh }}</button>
   {% endfor %}
 </div>
 
@@ -29,40 +31,44 @@ scripts: [rooms]
       {% if photo.images.length > 1 %}
       <div class="room-photos__dots">
         {% for img in photo.images %}
-        <button type="button" class="room-photos__dot{% if loop.first %} is-active{% endif %}" aria-label="第{{ loop.index }}張照片"><img src="{{ img | url }}" alt="" loading="lazy"></button>
+        <button type="button" class="room-photos__dot{% if loop.first %} is-active{% endif %}" aria-label="第{{ loop.index }}張照片" data-i18n-aria="rooms.photo" data-i18n-vars='{"n":{{ loop.index }}}'><img src="{{ img | url }}" alt="" loading="lazy"></button>
         {% endfor %}
       </div>
       {% endif %}
-      {% else %}尚無照片{% endif %}
+      {% else %}<span data-i18n="rooms.noPhoto">尚無照片</span>{% endif %}
     </div>
   </div>
   <div class="leaf">
     <div class="room__head">
-      <h2>{{ photo.type }}</h2>
-      <span class="stamp" data-state="{% if available == 0 %}full{% elif available <= 2 %}few{% else %}open{% endif %}">{% if available == 0 %}客滿{% elif available <= 2 %}剩 {{ available }} 床{% else %}有空房{% endif %}</span>
+      <h2 {{ l10n.text(photo.label) }}>{{ photo.label.zh }}</h2>
+      {% set state = "full" if available == 0 else ("few" if available <= 2 else "open") %}
+      <span class="stamp" data-state="{{ state }}" data-i18n="rooms.{{ state }}" data-i18n-vars='{"n":{{ available }}}'>{% if state == "full" %}客滿{% elif state == "few" %}剩 {{ available }} 床{% else %}有空房{% endif %}</span>
     </div>
-    <p class="soft">{{ photo.description }}</p>
+    <p class="soft" {{ l10n.text(photo.description) }}>{{ photo.description.zh }}</p>
   </div>
   <div class="perf"></div>
   <div class="leaf">
     <div class="room__rates">
-      <p class="room__rate"><span>健保身分每日</span><b class="figure">${{ fee.insured }}</b></p>
-      <p class="room__rate room__rate--minor"><span>自費第一日</span><b class="figure">${{ fee.self_pay_day1 }}</b></p>
-      <p class="room__rate room__rate--minor"><span>第二日起</span><b class="figure">${{ fee.self_pay_day2plus }}</b></p>
+      <p class="room__rate"><span data-i18n="rooms.insured">健保身分每日</span><b class="figure">${{ fee.insured }}</b></p>
+      <p class="room__rate room__rate--minor"><span data-i18n="rooms.day1">自費第一日</span><b class="figure">${{ fee.self_pay_day1 }}</b></p>
+      <p class="room__rate room__rate--minor"><span data-i18n="rooms.day2">第二日起</span><b class="figure">${{ fee.self_pay_day2plus }}</b></p>
     </div>
-    <button type="button" class="btn btn--solid btn--wide" data-request="{{ photo.type }}" data-beds="{{ rooms | bedLabelsExcluding(photo.type) | dump }}">申請{{ photo.type }}</button>
+    <button type="button" class="btn btn--solid btn--wide" data-request="{{ photo.type }}" data-beds="{{ rooms | bedLabelsExcluding(photo.type) | dump }}"><span><span data-i18n="rooms.apply">申請</span><span {{ l10n.text(photo.label) }}>{{ photo.label.zh }}</span></span></button>
   </div>
 </article>
 {% endfor %}
 
-<h2 class="section-title">病房費用一覽</h2>
+<h2 class="section-title" data-i18n="rooms.fees">病房費用一覽</h2>
 <div class="slip">
   <div class="leaf">
     <table class="fees">
-      <thead><tr><th>病房種類</th><th>自費<br>第一日</th><th>自費<br>第二日起</th><th>健保<br>身分</th></tr></thead>
+      <thead><tr><th data-i18n="rooms.colType">病房種類</th><th data-i18n="rooms.colDay1">自費
+第一日</th><th data-i18n="rooms.colDay2">自費
+第二日起</th><th data-i18n="rooms.colInsured">健保
+身分</th></tr></thead>
       <tbody>
         {% for fee in room_fees.list %}
-        <tr><td>{{ fee.type }}</td><td>{{ fee.self_pay_day1 }}</td><td>{{ fee.self_pay_day2plus }}</td><td>{{ fee.insured }}</td></tr>
+        <tr><td {{ l10n.text(fee.label) }}>{{ fee.label.zh }}</td><td>{{ fee.self_pay_day1 }}</td><td>{{ fee.self_pay_day2plus }}</td><td>{{ fee.insured }}</td></tr>
         {% endfor %}
       </tbody>
     </table>
@@ -71,14 +77,14 @@ scripts: [rooms]
 
 <dialog id="room-request-dialog" class="sheet">
   <form id="room-request-form" novalidate>
-    <h2 class="sheet__title"><span class="material-symbols-outlined" id="dialog-icon" aria-hidden="true">bed</span>申請<span id="dialog-room-type"></span></h2>
-    <p class="sheet__subtitle">請填寫目前床號與病患姓名,送出後護理站將盡快為您安排。</p>
+    <h2 class="sheet__title"><span class="material-symbols-outlined" id="dialog-icon" aria-hidden="true">bed</span><span><span data-i18n="rooms.apply">申請</span><span id="dialog-room-type"></span></span></h2>
+    <p class="sheet__subtitle" data-i18n="rooms.formDesc">請填寫目前床號與病患姓名,送出後護理站將盡快為您安排。</p>
     <div class="field">
-      <label for="dialog-bed">目前床號</label>
+      <label for="dialog-bed" data-i18n="rooms.bed">目前床號</label>
       <select id="dialog-bed" name="bed-number" class="field__input" required></select>
     </div>
     <div class="field">
-      <label for="dialog-name">病患姓名</label>
+      <label for="dialog-name" data-i18n="rooms.name">病患姓名</label>
       <input type="text" id="dialog-name" name="patient-name" class="field__input" required>
     </div>
     <p class="sheet__status" role="status" hidden>
@@ -86,8 +92,8 @@ scripts: [rooms]
       <span class="sheet__status-text"></span>
     </p>
     <div class="sheet__actions">
-      <button type="button" class="btn btn--text" id="dialog-cancel">取消</button>
-      <button type="submit" class="btn btn--solid">送出申請</button>
+      <button type="button" class="btn btn--text" id="dialog-cancel" data-i18n="rooms.cancel">取消</button>
+      <button type="submit" class="btn btn--solid" data-i18n="rooms.submit">送出申請</button>
     </div>
   </form>
 </dialog>

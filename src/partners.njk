@@ -2,46 +2,54 @@
 layout: layouts/base.njk
 title: "合作廠商"
 permalink: /partners/
+titleKey: home.partners
 ---
-<p class="lede">與本病房合作的廠商。點下方撕條上的電話即可撥打。</p>
+{% import "l10n.njk" as l10n %}
+<p class="lede" data-i18n="partners.lede">與本病房合作的廠商。點下方的電話即可撥打。</p>
 
-{% for partner in partnersI18n.list %}
+{% for partner in partners.list %}
 <article class="slip">
   <div class="leaf">
     <div class="flyer__head">
       {% if partner.logo %}
-      <img src="{{ partner.logo }}" alt="{{ partner.name }}標誌" class="flyer__logo" loading="lazy" decoding="async">
+      <img src="{{ partner.logo | url }}" alt="{{ partner.name }}" class="flyer__logo" loading="lazy" decoding="async">
       {% else %}
       <span class="material-symbols-outlined" aria-hidden="true">{{ partner.icon or "storefront" }}</span>
       {% endif %}
       <div>
         <h2>{{ partner.name }}</h2>
-        {% if partner.category %}
-        <span class="chip chip--tint" data-i18n-dynamic data-i18n-zh="{{ partner.category }}" data-i18n-en="{{ partner.category_en }}" data-i18n-id="{{ partner.category_id }}" data-i18n-vi="{{ partner.category_vi }}">{{ partner.category }}</span>
+        {% if partner.category.zh %}
+        <span class="chip chip--tint" {{ l10n.text(partner.category) }}>{{ partner.category.zh }}</span>
         {% endif %}
       </div>
     </div>
-    {% if partner.note %}
-    <p class="flyer__note" data-i18n-dynamic data-i18n-zh="{{ partner.note }}" data-i18n-en="{{ partner.note_en }}" data-i18n-id="{{ partner.note_id }}" data-i18n-vi="{{ partner.note_vi }}">{{ partner.note }}</p>
+    {% if partner.note.zh %}
+    <p class="flyer__note" {{ l10n.text(partner.note) }}>{{ partner.note.zh }}</p>
     {% endif %}
     {% if partner.address %}
-    <p class="flyer__address soft"><span class="material-symbols-outlined" aria-hidden="true">location_on</span>{{ partner.address }}</p>
+    <p class="flyer__address soft"><a href="https://www.google.com/maps/search/?api=1&amp;query={{ partner.address | urlencode }}" target="_blank" rel="noopener"><span class="material-symbols-outlined" aria-hidden="true">location_on</span>{{ partner.address }}</a></p>
     {% endif %}
   </div>
-  {% if partner.phones.length or partner.email %}
+  {% if partner.phones.length or partner.line %}
   <div class="perf"></div>
   <div class="stubs">
     {% for phone in partner.phones %}
     {% if not loop.first %}<i class="perf perf--v" aria-hidden="true"></i>{% endif %}
-    <a href="tel:{{ phone.number }}"><b class="figure">{{ phone.number }}</b><span>{{ phone.label or "撥打電話" }}</span></a>
+    <a href="tel:{{ phone.number }}"><b class="figure">{{ phone.number }}</b>{% if phone.label.zh %}<span {{ l10n.text(phone.label) }}>{{ phone.label.zh }}</span>{% else %}<span data-i18n="partners.call">撥打電話</span>{% endif %}</a>
     {% endfor %}
-    {% if partner.email %}
+    {% if partner.line %}
     {% if partner.phones.length %}<i class="perf perf--v" aria-hidden="true"></i>{% endif %}
-    <a href="mailto:{{ partner.email }}" class="stubs__mail"><b>{{ partner.email }}</b><span>寄電子郵件</span></a>
+    <a href="{{ partner.line }}"><b>LINE</b><span data-i18n="partners.line">加好友</span></a>
     {% endif %}
+  </div>
+  {% endif %}
+  {% if partner.email %}
+  <div class="perf"></div>
+  <div class="stubs">
+    <a href="mailto:{{ partner.email }}" class="stubs__mail"><b>{{ partner.email }}</b><span data-i18n="partners.email">寄電子郵件</span></a>
   </div>
   {% endif %}
 </article>
 {% else %}
-<p class="lede">目前尚無合作廠商資料。</p>
+<p class="lede" data-i18n="partners.empty">目前尚無合作廠商資料。</p>
 {% endfor %}

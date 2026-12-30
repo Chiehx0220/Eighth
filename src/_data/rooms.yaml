@@ -1,13 +1,15 @@
 photos:
   - type: 單人房
+    label: { zh: "單人房", en: "Single room", id: "Kamar single", vi: "Phòng đơn" }
     images: []
-    description: 獨立衛浴、備有陪病椅,健保不給付差額由病人自付。
+    description: { zh: "獨立衛浴、備有陪病椅,健保不給付差額由病人自付。", en: "Private bathroom and a companion chair. The amount not covered by Taiwan NHI is paid by the patient.", id: "Kamar mandi pribadi dan kursi pendamping. Selisih yang tidak ditanggung NHI Taiwan dibayar pasien.", vi: "Phòng tắm riêng, có ghế cho người nuôi bệnh. Phần chênh lệch BHYT Đài Loan không chi trả do bệnh nhân tự trả." }
   - type: 雙人房
+    label: { zh: "雙人房", en: "Double room", id: "Kamar isi 2", vi: "Phòng đôi" }
     images:
       - /assets/uploads/double-room.jpg
       - /assets/uploads/double-room-sink.jpg
       - /assets/uploads/double-room-bathroom.jpg
-    description: 共用衛浴、每床各附陪病椅,兩床以布簾區隔。
+    description: { zh: "共用衛浴、每床各附陪病椅,兩床以布簾區隔。", en: "Shared bathroom, a companion chair for each bed, and a curtain between the two beds.", id: "Kamar mandi bersama, kursi pendamping tiap tempat tidur, dipisahkan tirai.", vi: "Phòng tắm chung, mỗi giường có ghế cho người nuôi bệnh, ngăn bằng rèm." }
 single_room_beds:
   - label: "0811"
     occupied: true

@@ -1,106 +1,106 @@
-disclaimer: 本表僅供參考 實際費用依當日收費標準為準
+disclaimer: { zh: "本表僅供參考 實際費用依當日收費標準為準", en: "For reference only. Actual charges follow the rates on the day.", id: "Hanya sebagai acuan. Biaya sebenarnya mengikuti tarif pada hari itu.", vi: "Chỉ để tham khảo. Phí thực tế theo biểu giá trong ngày." }
 groups:
-  - category: 敷料類
+  - category: { zh: "敷料類", en: "Dressings", id: "Pembalut luka", vi: "Vật liệu băng vết thương" }
     icon: healing
     items:
-      - name: 人工皮 10×10
+      - name: { zh: "人工皮 10×10", en: "Hydrocolloid dressing 10×10", id: "Plester hidrokoloid 10×10", vi: "Băng hydrocolloid 10×10" }
         price: "53.0"
-        unit: 片
-      - name: 銀離子敷料 15×15
+        unit: { zh: "片", en: "piece", id: "lembar", vi: "miếng" }
+      - name: { zh: "銀離子敷料 15×15", en: "Silver dressing 15×15", id: "Pembalut perak 15×15", vi: "Băng ion bạc 15×15" }
         price: "459.2"
-        unit: 片
-      - name: 泡棉敷料 8×8
+        unit: { zh: "片", en: "piece", id: "lembar", vi: "miếng" }
+      - name: { zh: "泡棉敷料 8×8", en: "Foam dressing 8×8", id: "Pembalut busa 8×8", vi: "Băng xốp 8×8" }
         price: "133.2"
-        unit: 片
-      - name: 泡棉敷料 12.5×12.5
+        unit: { zh: "片", en: "piece", id: "lembar", vi: "miếng" }
+      - name: { zh: "泡棉敷料 12.5×12.5", en: "Foam dressing 12.5×12.5", id: "Pembalut busa 12,5×12,5", vi: "Băng xốp 12,5×12,5" }
         price: "367.2"
-        unit: 片
-      - name: 泡棉敷料 17.5×17.5
+        unit: { zh: "片", en: "piece", id: "lembar", vi: "miếng" }
+      - name: { zh: "泡棉敷料 17.5×17.5", en: "Foam dressing 17.5×17.5", id: "Pembalut busa 17,5×17,5", vi: "Băng xốp 17,5×17,5" }
         price: "617.5"
-        unit: 片
-      - name: 3M 2%CHG敷料
+        unit: { zh: "片", en: "piece", id: "lembar", vi: "miếng" }
+      - name: { zh: "3M 2%CHG敷料", en: "3M 2% CHG dressing", id: "Pembalut 3M CHG 2%", vi: "Băng 3M CHG 2%" }
         price: "364.0"
-        unit: 片
-      - name: Tegaderm 6×7
+        unit: { zh: "片", en: "piece", id: "lembar", vi: "miếng" }
+      - name: { zh: "Tegaderm 6×7", en: "Tegaderm 6×7", id: "Tegaderm 6×7", vi: "Tegaderm 6×7" }
         price: "2.9"
-        unit: 片
-      - name: Tegaderm 10×12
+        unit: { zh: "片", en: "piece", id: "lembar", vi: "miếng" }
+      - name: { zh: "Tegaderm 10×12", en: "Tegaderm 10×12", id: "Tegaderm 10×12", vi: "Tegaderm 10×12" }
         price: "8.4"
-        unit: 片
-      - name: POLA石蠟紗布 10×10
+        unit: { zh: "片", en: "piece", id: "lembar", vi: "miếng" }
+      - name: { zh: "POLA石蠟紗布 10×10", en: "POLA paraffin gauze 10×10", id: "Kasa parafin POLA 10×10", vi: "Gạc parafin POLA 10×10" }
         price: "25.7"
-        unit: 片
+        unit: { zh: "片", en: "piece", id: "lembar", vi: "miếng" }
         images:
           - /assets/uploads/pola正.webp
           - /assets/uploads/pola反.webp
-      - name: 3M 無痛保膚膜
+      - name: { zh: "3M 無痛保膚膜", en: "3M no-sting barrier film", id: "Lapisan pelindung kulit 3M", vi: "Màng bảo vệ da không rát 3M" }
         price: "520.0"
-        unit: 片
-  - category: 管路/輸液相關
+        unit: { zh: "片", en: "piece", id: "lembar", vi: "miếng" }
+  - category: { zh: "管路/輸液相關", en: "Tubes and infusion", id: "Selang dan infus", vi: "Ống và truyền dịch" }
     icon: water_drop
     items:
-      - name: Ambu bag
+      - name: { zh: "Ambu bag", en: "Ambu bag", id: "Ambu bag", vi: "Bóng bóp Ambu" }
         price: "221.0"
-        unit: 個
-      - name: IV Set
+        unit: { zh: "個", en: "item", id: "buah", vi: "cái" }
+      - name: { zh: "IV Set", en: "IV set", id: "Set infus", vi: "Bộ dây truyền dịch" }
         price: "10.4"
-        unit: 個
-      - name: PICC 底座
+        unit: { zh: "個", en: "item", id: "buah", vi: "cái" }
+      - name: { zh: "PICC 底座", en: "PICC securement base", id: "Dudukan PICC", vi: "Đế cố định PICC" }
         price: "338.0"
-        unit: 個
-      - name: 沖PICC用10ML生理食鹽水
+        unit: { zh: "個", en: "item", id: "buah", vi: "cái" }
+      - name: { zh: "沖PICC用10ML生理食鹽水", en: "10 mL saline for PICC flushing", id: "Saline 10 mL untuk bilas PICC", vi: "Nước muối 10 mL rửa PICC" }
         price: "381.0"
-        unit: 盒(30支)
-  - category: 膠布/清潔用品
+        unit: { zh: "盒(30支)", en: "box of 30", id: "kotak isi 30", vi: "hộp 30 ống" }
+  - category: { zh: "膠布/清潔用品", en: "Tapes and cleansing", id: "Plester dan pembersih", vi: "Băng dính và vệ sinh" }
     icon: cleaning_services
     items:
-      - name: 康威 除膠噴霧
+      - name: { zh: "康威 除膠噴霧", en: "ConvaTec adhesive remover spray", id: "Semprotan penghilang lem ConvaTec", vi: "Xịt tẩy keo ConvaTec" }
         price: "378.3"
-        unit: 瓶
+        unit: { zh: "瓶", en: "bottle", id: "botol", vi: "chai" }
         images:
           - /assets/uploads/康威無痛脫膠噴霧-去背.webp
-      - name: 3M 抗敏膠布
+      - name: { zh: "3M 抗敏膠布", en: "3M hypoallergenic tape", id: "Plester antialergi 3M", vi: "Băng dính chống dị ứng 3M" }
         price: "48.8"
-        unit: 卷
-      - name: 3M 剝離膠布
+        unit: { zh: "卷", en: "roll", id: "gulung", vi: "cuộn" }
+      - name: { zh: "3M 剝離膠布", en: "3M gentle-removal tape", id: "Plester mudah lepas 3M", vi: "Băng dính dễ bóc 3M" }
         price: "195.0"
-        unit: 卷
-      - name: 蘆薈清潔泡沫
+        unit: { zh: "卷", en: "roll", id: "gulung", vi: "cuộn" }
+      - name: { zh: "蘆薈清潔泡沫", en: "Aloe cleansing foam", id: "Busa pembersih lidah buaya", vi: "Bọt vệ sinh lô hội" }
         price: "390.0"
-        unit: 瓶
-  - category: 照護輔具
+        unit: { zh: "瓶", en: "bottle", id: "botol", vi: "chai" }
+  - category: { zh: "照護輔具", en: "Care aids", id: "Alat bantu perawatan", vi: "Dụng cụ chăm sóc" }
     icon: accessible
     items:
-      - name: 尿壺
+      - name: { zh: "尿壺", en: "Urinal bottle", id: "Pispot urin", vi: "Bô tiểu" }
         price: "18.2"
-        unit: 個
-      - name: 便盆
+        unit: { zh: "個", en: "item", id: "buah", vi: "cái" }
+      - name: { zh: "便盆", en: "Bedpan", id: "Pispot", vi: "Bô đại tiện" }
         price: "117.0"
-        unit: 個
-      - name: 骨科便盆
+        unit: { zh: "個", en: "item", id: "buah", vi: "cái" }
+      - name: { zh: "骨科便盆", en: "Fracture bedpan", id: "Pispot untuk patah tulang", vi: "Bô dành cho chấn thương chỉnh hình" }
         price: "137.8"
-        unit: 個
+        unit: { zh: "個", en: "item", id: "buah", vi: "cái" }
         images:
           - /assets/uploads/骨科便盆-去背.webp
-      - name: 沖洗壺
+      - name: { zh: "沖洗壺", en: "Peri-wash bottle", id: "Botol bilas", vi: "Bình xịt rửa" }
         price: "19.5"
-        unit: 個
+        unit: { zh: "個", en: "item", id: "buah", vi: "cái" }
         images:
           - /assets/uploads/沖洗瓶.jpg
-      - name: 拍痰背心
+      - name: { zh: "拍痰背心", en: "Chest physiotherapy vest", id: "Rompi penepuk dahak", vi: "Áo vỗ rung long đờm" }
         price: 3,835.0
-        unit: 個
+        unit: { zh: "個", en: "item", id: "buah", vi: "cái" }
         images:
           - /assets/uploads/拍痰背心.webp
-      - name: 四肢約束帶
+      - name: { zh: "四肢約束帶", en: "Limb restraint straps", id: "Tali pengikat anggota badan", vi: "Dây cố định tay chân" }
         price: "65.0"
-        unit: 個
-      - name: 乒乓球拍手套
+        unit: { zh: "個", en: "item", id: "buah", vi: "cái" }
+      - name: { zh: "乒乓球拍手套", en: "Paddle mitt gloves", id: "Sarung tangan pengaman", vi: "Găng tay bảo vệ dạng vợt" }
         price: "416.0"
-        unit: 付(2個)
-  - category: 其他
+        unit: { zh: "付(2個)", en: "pair", id: "pasang", vi: "đôi" }
+  - category: { zh: "其他", en: "Other", id: "Lainnya", vi: "Khác" }
     icon: category
     items:
-      - name: 洗滌費
+      - name: { zh: "洗滌費", en: "Bed linen laundry fee", id: "Biaya cuci seprai dan linen", vi: "Phí giặt ga, chăn gối" }
         price: "100.0"
-        unit: 次
+        unit: { zh: "次住院", en: "hospital stay", id: "rawat inap", vi: "đợt nằm viện" }

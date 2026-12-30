@@ -10,6 +10,19 @@ local_backend: true
 media_folder: "src/assets/uploads"
 public_folder: "/assets/uploads"
 
+# 四語欄位
+l10n_fields: &l10n
+  - { label: "中文", name: "zh", widget: "string" }
+  - { label: "English", name: "en", widget: "string", required: false }
+  - { label: "Bahasa Indonesia", name: "id", widget: "string", required: false }
+  - { label: "Tiếng Việt", name: "vi", widget: "string", required: false }
+# 四語欄位:選填
+l10n_optional: &l10n_optional
+  - { label: "中文", name: "zh", widget: "string", required: false }
+  - { label: "English", name: "en", widget: "string", required: false }
+  - { label: "Bahasa Indonesia", name: "id", widget: "string", required: false }
+  - { label: "Tiếng Việt", name: "vi", widget: "string", required: false }
+
 collections:
   - name: "site"
     label: "網站設定"
@@ -39,36 +52,56 @@ collections:
             name: "mealService"
             widget: "object"
             fields:
-              - { label: "名稱", name: "name", widget: "string" }
-              - { label: "說明文字(選填)", name: "note", widget: "text", required: false }
+              - { label: "名稱", name: "name", widget: "object", collapsed: true, fields: *l10n }
+              - { label: "說明文字(選填)", name: "note", widget: "object", collapsed: true, fields: *l10n_optional, required: false }
               - label: "分類(可分多個 section,例如普通伙食/治療餐)"
                 name: "groups"
                 widget: "list"
                 allow_add: true
                 fields:
-                  - { label: "分類名稱(留空則不顯示標題)", name: "name", widget: "string", required: false }
+                  - { label: "分類名稱(留空則不顯示標題)", name: "name", widget: "object", collapsed: true, fields: *l10n_optional, required: false }
                   - label: "品項"
                     name: "items"
                     widget: "list"
                     allow_add: true
                     fields:
-                      - { label: "名稱", name: "name", widget: "string" }
+                      - { label: "名稱", name: "name", widget: "object", collapsed: true, fields: *l10n }
                       - { label: "供餐時間(選填)", name: "time", widget: "string", required: false }
                       - { label: "價格", name: "price", widget: "number" }
-                      - { label: "說明", name: "note", widget: "string", required: false }
-          - label: "院內其他商店"
-            name: "otherShops"
+                      - { label: "說明", name: "note", widget: "object", collapsed: true, fields: *l10n_optional, required: false }
+
+  - name: "shop"
+    label: "購物"
+    files:
+      - name: "shop"
+        label: "購物"
+        file: "src/_data/shop.yaml"
+        fields:
+          - label: "標題"
+            name: "name"
             widget: "object"
+            collapsed: true
+            fields: *l10n
+          - { label: "頁尾備註(選填)", name: "note", widget: "object", collapsed: true, fields: *l10n_optional, required: false }
+          - label: "商店列表"
+            name: "list"
+            widget: "list"
+            allow_add: true
             fields:
-              - { label: "名稱", name: "name", widget: "string" }
-              - label: "商店列表"
-                name: "list"
+              - { label: "店名", name: "name", widget: "object", collapsed: true, fields: *l10n }
+              - { label: "標誌圖片(選填,未上傳則顯示預設圖示)", name: "logo", widget: "image", required: false }
+              - { label: "圖示(Material Symbols 名稱)", name: "icon", widget: "string", required: false, default: "storefront" }
+              - { label: "位置", name: "location", widget: "object", collapsed: true, fields: *l10n_optional, required: false }
+              - { label: "這個店在賣什麼", name: "sells", widget: "object", collapsed: true, fields: *l10n }
+              - label: "營業時間(休息日:開始與結束留空)"
+                name: "hours"
                 widget: "list"
-                allow_add: true
+                required: false
                 fields:
-                  - { label: "店名", name: "name", widget: "string" }
-                  - { label: "位置", name: "location", widget: "string", required: false }
-                  - { label: "這個店在賣什麼", name: "sells", widget: "string" }
+                  - { label: "日期(例:平日)", name: "days", widget: "object", collapsed: true, fields: *l10n }
+                  - { label: "開始(HH:MM)", name: "open", widget: "string", required: false, pattern: ["^([01][0-9]|2[0-3]):[0-5][0-9]$", "格式 HH:MM"] }
+                  - { label: "結束(HH:MM)", name: "close", widget: "string", required: false, pattern: ["^([01][0-9]|2[0-3]):[0-5][0-9]$", "格式 HH:MM"] }
+              - { label: "備註(選填)", name: "note", widget: "object", collapsed: true, fields: *l10n_optional, required: false }
 
   - name: "wards"
     label: "病房單位介紹"
@@ -83,7 +116,7 @@ collections:
             allow_add: true
             collapsed: true
             fields:
-              - { label: "單位名稱", name: "name", widget: "string" }
+              - { label: "單位名稱", name: "name", widget: "object", collapsed: true, fields: *l10n }
               - { label: "床位數(滿床)", name: "total_beds", widget: "number" }
               - { label: "護理長人數", name: "head_nurse_count", widget: "number" }
               - { label: "副護理長人數", name: "deputy_head_nurse_count", widget: "number" }
@@ -135,12 +168,13 @@ collections:
             collapsed: true
             fields:
               - { label: "房型名稱", name: "type", widget: "string" }
+              - { label: "顯示名稱", name: "label", widget: "object", collapsed: true, fields: *l10n }
               - label: "照片(可新增多張,會以左右滑動輪播顯示)"
                 name: "images"
                 widget: "list"
                 required: false
                 field: { label: "照片", name: "src", widget: "image" }
-              - { label: "說明", name: "description", widget: "text" }
+              - { label: "說明", name: "description", widget: "object", collapsed: true, fields: *l10n }
           - label: "單人房床位"
             name: "single_room_beds"
             widget: "list"
@@ -189,6 +223,7 @@ collections:
             allow_add: true
             fields:
               - { label: "病房種類", name: "type", widget: "string" }
+              - { label: "顯示名稱", name: "label", widget: "object", collapsed: true, fields: *l10n }
               - { label: "自費身分・第一日", name: "self_pay_day1", widget: "number" }
               - { label: "自費身分・第二日以後", name: "self_pay_day2plus", widget: "number" }
               - { label: "健保身分", name: "insured", widget: "number" }
@@ -200,7 +235,7 @@ collections:
         label: "自費項目"
         file: "src/_data/selfpay.yaml"
         fields:
-          - { label: "免責聲明", name: "disclaimer", widget: "string", required: false }
+          - { label: "免責聲明", name: "disclaimer", widget: "object", collapsed: true, fields: *l10n_optional, required: false }
           - label: "分類"
             name: "groups"
             widget: "list"
@@ -208,7 +243,7 @@ collections:
             collapsed: true
             summary: "{{fields.category}}"
             fields:
-              - { label: "分類名稱", name: "category", widget: "string" }
+              - { label: "分類名稱", name: "category", widget: "object", collapsed: true, fields: *l10n }
               - { label: "圖示(Material Symbols 名稱)", name: "icon", widget: "string", required: false }
               - label: "項目列表"
                 name: "items"
@@ -217,9 +252,9 @@ collections:
                 collapsed: true
                 summary: "{{fields.name}}"
                 fields:
-                  - { label: "項目名稱", name: "name", widget: "string" }
+                  - { label: "項目名稱", name: "name", widget: "object", collapsed: true, fields: *l10n }
                   - { label: "價格", name: "price", widget: "string" }
-                  - { label: "單位", name: "unit", widget: "string", required: false }
+                  - { label: "單位", name: "unit", widget: "object", collapsed: true, fields: *l10n_optional, required: false }
                   - label: "參考圖片(最多 2 張)"
                     name: "images"
                     widget: "list"
@@ -234,10 +269,15 @@ collections:
         label: "探病/會客規定"
         file: "src/_data/visiting.yaml"
         fields:
-          - { label: "會客時間", name: "hours", widget: "string" }
-          - { label: "規定條列", name: "rules", widget: "list" }
-          - { label: "請假規定・前言", name: "leave_intro", widget: "string" }
-          - { label: "請假規定條列", name: "leave_rules", widget: "list" }
+          - label: "會客時間"
+            name: "hours"
+            widget: "list"
+            fields:
+              - { label: "時段名稱(例:上午)", name: "label", widget: "object", fields: *l10n }
+              - { label: "時間(例:11:00-12:00)", name: "time", widget: "string" }
+          - { label: "規定條列", name: "rules", widget: "list", fields: *l10n }
+          - { label: "請假規定・前言", name: "leave_intro", widget: "object", collapsed: true, fields: *l10n }
+          - { label: "請假規定條列", name: "leave_rules", widget: "list", fields: *l10n }
 
   - name: "partners"
     label: "合作廠商"
@@ -254,7 +294,12 @@ collections:
             summary: "{{fields.name}}"
             fields:
               - { label: "廠商名稱", name: "name", widget: "string" }
-              - { label: "類別(例如:救護車、醫療器材、看護)", name: "category", widget: "string", required: false }
+              - label: "類別(例如:救護車、醫療器材、看護)"
+                name: "category"
+                widget: "object"
+                collapsed: true
+                required: false
+                fields: *l10n_optional
               - { label: "標誌圖片(選填,未上傳則顯示預設圖示)", name: "logo", widget: "image", required: false }
               - { label: "圖示(未上傳標誌時使用,Material Symbols 名稱)", name: "icon", widget: "string", required: false, default: "storefront" }
               - label: "電話(可新增多支,例如平日專線、假日專線)"
@@ -263,11 +308,12 @@ collections:
                 allow_add: true
                 required: false
                 fields:
-                  - { label: "標籤(選填,例如:假日請撥打)", name: "label", widget: "string", required: false }
+                  - { label: "標籤(選填,例如:假日請撥打)", name: "label", widget: "object", collapsed: true, fields: *l10n_optional, required: false }
                   - { label: "號碼", name: "number", widget: "string" }
               - { label: "Email", name: "email", widget: "string", required: false }
+              - { label: "LINE 加好友網址", name: "line", widget: "string", required: false }
               - { label: "地址", name: "address", widget: "string", required: false }
-              - { label: "說明", name: "note", widget: "text", required: false }
+              - { label: "說明", name: "note", widget: "object", collapsed: true, fields: *l10n_optional, required: false }
 
   - name: "discharge"
     label: "出院須知"
@@ -276,11 +322,11 @@ collections:
         label: "出院須知"
         file: "src/_data/discharge.yaml"
         fields:
-          - { label: "出院流程(依序列出)", name: "discharge_flow", widget: "list" }
+          - { label: "出院流程(依序列出)", name: "discharge_flow", widget: "list", fields: *l10n }
           - label: "診斷證明書申請須知"
             name: "certificate_rules"
             widget: "list"
             fields:
               - { label: "圖示(Material Symbols 名稱)", name: "icon", widget: "string" }
-              - { label: "標題", name: "title", widget: "string" }
-              - { label: "說明", name: "desc", widget: "text" }
+              - { label: "標題", name: "title", widget: "object", collapsed: true, fields: *l10n }
+              - { label: "說明", name: "desc", widget: "object", collapsed: true, fields: *l10n }

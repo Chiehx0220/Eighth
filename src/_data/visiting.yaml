@@ -1,11 +1,15 @@
-hours: "上午 11:00-12:00、晚間 19:00-20:00"
+hours:
+  - label: { zh: "上午", en: "Morning", id: "Pagi", vi: "Buổi sáng" }
+    time: "11:00-12:00"
+  - label: { zh: "晚間", en: "Evening", id: "Malam", vi: "Buổi tối" }
+    time: "19:00-20:00"
 rules:
-  - "同一時段每床限 2 位會客者"
-  - "會客者請配合體溫量測與健康評估"
-  - "晚間 22:00 熄大燈,請配合維持病房安寧"
-  - "如遇傳染病防治期間,規定將另行公告,以病房公告或護理站說明為準"
-leave_intro: "依全民健康保險法明訂之請假規定:"
+  - { zh: "同一時段每床限 2 位會客者", en: "At most 2 visitors per bed at a time", id: "Maksimal 2 pengunjung per tempat tidur dalam satu waktu", vi: "Mỗi giường tối đa 2 khách cùng lúc" }
+  - { zh: "會客者請配合體溫量測與健康評估", en: "Visitors must have their temperature and health checked", id: "Pengunjung harus diperiksa suhu dan kesehatannya", vi: "Khách thăm cần đo thân nhiệt và kiểm tra sức khỏe" }
+  - { zh: "晚間 22:00 熄大燈,請配合維持病房安寧", en: "Main lights go off at 22:00. Please keep the ward quiet", id: "Lampu utama dimatikan pukul 22.00. Mohon jaga ketenangan", vi: "Tắt đèn lớn lúc 22:00. Xin giữ yên tĩnh" }
+  - { zh: "如遇傳染病防治期間,規定將另行公告,以病房公告或護理站說明為準", en: "During infectious disease control periods, rules are announced separately; follow ward notices or the nursing station", id: "Saat masa pengendalian penyakit menular, aturan diumumkan terpisah; ikuti pengumuman bangsal atau pos perawat", vi: "Trong thời gian phòng chống dịch, quy định được thông báo riêng; theo thông báo của khu bệnh hoặc trạm điều dưỡng" }
+leave_intro: { zh: "依全民健康保險法明訂之請假規定:", en: "Leave rules under the National Health Insurance Act:", id: "Aturan izin menurut Undang-Undang Asuransi Kesehatan Nasional:", vi: "Quy định xin ra ngoài theo Luật Bảo hiểm Y tế Toàn dân:" }
 leave_rules:
-  - "保險對象住院後,不得擅自離院。"
-  - "因特殊事故必須離院時,應徵求醫師同意,並以四小時為限,晚間不得外宿。"
-  - "未經請假手續即離院者,視同自動出院。"
+  - { zh: "保險對象住院後,不得擅自離院。", en: "Insured inpatients may not leave the hospital without permission.", id: "Pasien rawat inap tertanggung tidak boleh meninggalkan rumah sakit tanpa izin.", vi: "Người được bảo hiểm khi nằm viện không được tự ý rời viện." }
+  - { zh: "因特殊事故必須離院時,應徵求醫師同意,並以四小時為限,晚間不得外宿。", en: "If you must leave for a special reason, get the doctor’s consent. Leave is limited to 4 hours, with no overnight stay outside.", id: "Jika harus keluar karena keperluan khusus, minta izin dokter. Maksimal 4 jam dan tidak boleh menginap di luar.", vi: "Nếu buộc phải ra ngoài vì việc đặc biệt, cần bác sĩ đồng ý, tối đa 4 giờ, không được ngủ lại bên ngoài." }
+  - { zh: "未經請假手續即離院者,視同自動出院。", en: "Leaving without applying for leave counts as discharging yourself.", id: "Keluar tanpa izin dianggap pulang atas kemauan sendiri.", vi: "Rời viện mà không làm thủ tục xin phép được coi là tự xuất viện." }

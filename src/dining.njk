@@ -2,51 +2,41 @@
 layout: layouts/base.njk
 title: "飲食相關"
 permalink: /dining/
+titleKey: title.dining
 ---
+{% import "l10n.njk" as l10n %}
 <a href="{{ '/dining/diet-guide/' | url }}" class="slip" style="display:block;text-decoration:none">
   <span class="leaf leaf--tint" style="display:flex;align-items:center;gap:14px">
     <span class="material-symbols-outlined" aria-hidden="true">restaurant_menu</span>
-    <span><b>飲食衛教</b><br><span style="font-size:.78rem">手術恢復、腸胃檢查、牙口調整時怎麼吃</span></span>
+    <span><b data-i18n="dining.guide">飲食衛教</b><br><span style="font-size:.78rem" data-i18n="dining.guideDesc">手術恢復、腸胃檢查、牙口不好時怎麼吃</span></span>
     <span class="material-symbols-outlined" aria-hidden="true" style="margin-left:auto">chevron_right</span>
   </span>
 </a>
 
 {% set place = dining.mealService %}
-<h2 class="section-title">{{ place.name }}</h2>
-{% if place.note %}<p class="lede">{{ place.note }}</p>{% endif %}
+<h2 class="section-title" {{ l10n.text(place.name) }}>{{ place.name.zh }}</h2>
+{% if place.note.zh %}<p class="lede" {{ l10n.text(place.note) }}>{{ place.note.zh }}</p>{% endif %}
 
 {% for group in place.groups %}
 <section class="slip meal">
   <header class="leaf leaf--tint meal__head">
-    <h3>{{ group.name or place.name }}</h3>
+    {% set heading = group.name if group.name.zh else place.name %}
+    <h3 {{ l10n.text(heading) }}>{{ heading.zh }}</h3>
   </header>
   <div class="perf"></div>
-  <ul class="meal__coupons">
+  <ul class="coupons">
     {% for item in group.items %}
     {% if not loop.first %}<li class="perf--v perf" aria-hidden="true"></li>{% endif %}
     <li class="leaf coupon">
-      <p class="coupon__name">{{ item.name }}</p>
-      <b class="figure coupon__price"><small>$</small>{{ item.price }}</b>
-      <p class="coupon__time">{{ item.time or item.note }}</p>
+      <p class="coupon__name" {{ l10n.text(item.name) }}>{{ item.name.zh }}</p>
+      <b class="figure coupon__figure"><small>$</small>{{ item.price }}</b>
+      {% if item.time %}
+      <p class="coupon__note">{{ item.time }}</p>
+      {% else %}
+      <p class="coupon__note" {{ l10n.text(item.note) }}>{{ item.note.zh }}</p>
+      {% endif %}
     </li>
     {% endfor %}
   </ul>
 </section>
 {% endfor %}
-
-{% if dining.otherShops.list.length %}
-<h2 class="section-title">{{ dining.otherShops.name }}</h2>
-<div class="slip">
-  <ul class="leaf lines">
-    {% for shop in dining.otherShops.list %}
-    <li class="shop">
-      <div>
-        <p class="shop__name">{{ shop.name }}</p>
-        <p class="soft">{{ shop.sells }}</p>
-      </div>
-      {% if shop.location %}<span class="chip chip--tint">{{ shop.location }}</span>{% endif %}
-    </li>
-    {% endfor %}
-  </ul>
-</div>
-{% endif %}

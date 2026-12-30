@@ -1,32 +1,35 @@
 list:
   - name: 健安看護服務中心
-    category: 看護
+    category: { zh: "看護", en: "Caregiving", id: "Perawat pendamping", vi: "Chăm sóc người bệnh" }
     icon: elderly
     phones:
-      - label: 平日聯絡
+      - label: { zh: "平日聯絡", en: "Weekdays", id: "Hari kerja", vi: "Ngày thường" }
         number: 0909-576-716
-      - label: 假日請撥打公司電話
-        number: 02-27788-9163
+      - label: { zh: "假日請撥打公司電話", en: "Holidays: office line", id: "Hari libur: telepon kantor", vi: "Ngày lễ: số công ty" }
+        number: 02-2788-9163
     address: 台北市南港區東明街1巷23號
-    note: 高蓁翎(巡班督導主管)
+    note: { zh: "高蓁翎(巡班督導主管)", en: "高蓁翎 (rounds supervisor)", id: "高蓁翎 (penyelia keliling)", vi: "高蓁翎 (giám sát ca trực)" }
   - name: H專業剪髮
-    category: 病床洗髮
+    category: { zh: "病床洗髮", en: "Bedside hair washing", id: "Keramas di tempat tidur", vi: "Gội đầu tại giường" }
     icon: content_cut
     phones:
       - number: 0935-758-171
+    line: https://line.me/R/ti/p/@642qczxq
     address: 台北市松山區八德路三段76號2F之67
-    note: 洗剪燙染 修手足
+    note: { zh: "洗剪燙染 修手足", en: "Wash, cut, perm and colour; manicure and pedicure", id: "Keramas, potong, keriting, cat rambut; perawatan kuku tangan dan kaki", vi: "Gội, cắt, uốn, nhuộm; làm móng tay chân" }
   - name: 金麟生命
-    category: 喪葬業務
+    category: { zh: "喪葬業務", en: "Funeral services", id: "Layanan pemakaman", vi: "Dịch vụ tang lễ" }
     icon: volunteer_activism
     phones:
       - number: 0800-555-186
-    note: 往生者一律送至本院往生室 如家屬已自行洽妥禮儀公司,亦請透過往生室統一聯繫對接
-  - name: 仁光救護車有限公司
-    category: 救護車
+    note: { zh: "往生者一律送至本院往生室 如家屬已自行洽妥禮儀公司,亦請透過往生室統一聯繫對接", en: "The deceased are always taken to the hospital mortuary. If the family has already arranged a funeral company, please still coordinate through the mortuary.", id: "Jenazah selalu dibawa ke kamar jenazah rumah sakit. Jika keluarga sudah memilih perusahaan pemakaman, koordinasi tetap melalui kamar jenazah.", vi: "Người qua đời đều được đưa đến nhà vĩnh biệt của bệnh viện. Nếu gia đình đã liên hệ công ty tang lễ, vẫn vui lòng liên lạc thống nhất qua nhà vĩnh biệt." }
+  - name: 保群救護車事業有限公司
+    category: { zh: "救護車", en: "Ambulance", id: "Ambulans", vi: "Xe cứu thương" }
     icon: local_hospital
     phones:
-      - number: (02)2595-1111
-      - number: (02)2598-0000
-    note: 台北市政府衛生局評鑑特優民間救護車機構。
-    address: 臺北市大同區哈密街23巷20號
+      - label: { zh: "24小時服務專線", en: "24-hour hotline", id: "Layanan 24 jam", vi: "Đường dây 24 giờ" }
+        number: 02-2810-2767
+    email: paochun0001@gmail.com
+    line: https://line.me/R/ti/p/@673vttjk
+    address: 台北市松山區民權東路三段178號7F
+    note: { zh: "急重症轉院、緊急與非緊急送醫、門診及出院接送、一般院際間轉診、安寧病危返家、大型活動安全規劃", en: "Critical care inter-hospital transfers, emergency and non-emergency transport, rides to clinic visits and home after discharge, routine inter-hospital referrals, hospice and end-of-life return home, safety planning for large events", id: "Rujukan pasien kritis, transportasi darurat dan non-darurat ke rumah sakit, antar-jemput rawat jalan dan kepulangan, rujukan antar rumah sakit, pemulangan pasien paliatif atau kritis, perencanaan keselamatan acara besar", vi: "Chuyển viện bệnh nhân nặng, đưa đến bệnh viện khẩn cấp và không khẩn cấp, đưa đón khám ngoại trú và xuất viện, chuyển tuyến giữa các bệnh viện, đưa bệnh nhân nguy kịch về nhà, lập kế hoạch an toàn cho sự kiện lớn" }

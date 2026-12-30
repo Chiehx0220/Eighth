@@ -2,26 +2,38 @@
 layout: layouts/base.njk
 title: "出院須知"
 permalink: /discharge/
+titleKey: title.discharge
 ---
-<h2 class="section-title">出院流程</h2>
+{% import "l10n.njk" as l10n %}
+<h2 class="section-title" data-i18n="discharge.flow">出院流程</h2>
 <ol class="slip">
   {% for step in discharge.discharge_flow %}
   {% if not loop.first %}<li class="perf" aria-hidden="true"></li>{% endif %}
   <li class="leaf step">
     <span class="figure step__no">{{ loop.index }}</span>
-    <p>{{ step }}</p>
+    <p {{ l10n.text(step) }}>{{ step.zh }}</p>
   </li>
   {% endfor %}
 </ol>
 
-<h2 class="section-title">診斷證明書申請</h2>
+<h2 class="section-title" data-i18n="discharge.certs">診斷證明書申請</h2>
 <div class="slip">
   <div class="leaf lines certs">
     {% for rule in discharge.certificate_rules %}
     <details>
-      <summary><span class="material-symbols-outlined" aria-hidden="true">{{ rule.icon }}</span>{{ rule.title }}</summary>
-      <p class="soft">{{ rule.desc }}</p>
+      <summary><span class="material-symbols-outlined" aria-hidden="true">{{ rule.icon }}</span><span {{ l10n.text(rule.title) }}>{{ rule.title.zh }}</span></summary>
+      <p class="soft" {{ l10n.text(rule.desc) }}>{{ rule.desc.zh }}</p>
     </details>
     {% endfor %}
   </div>
 </div>
+
+{% for group in home.groups %}{% for entry in group.entries %}{% if entry.key == "thanks" %}
+<article class="slip thanks">
+  <div class="leaf"><p data-i18n="discharge.thanks">想謝謝照顧你的醫護人員嗎?</p></div>
+  <div class="perf"></div>
+  <div class="stubs">
+    <a href="{{ entry.url | url }}"><b data-i18n="thanksGo">點擊前往填寫感謝函</b></a>
+  </div>
+</article>
+{% endif %}{% endfor %}{% endfor %}

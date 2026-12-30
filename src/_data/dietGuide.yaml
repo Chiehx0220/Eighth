@@ -1,77 +1,77 @@
-intro: 手術恢復、腸胃檢查、牙口調整……醫院飲食常會依身體狀況分階段調整質地。這裡整理四種最常見的「漸進式」飲食,說明每個階段在吃什麼、為什麼這樣安排,以及需要留意的地方。
-disclaimer: 實際該從哪個階段開始、何時可以進階,請以主治醫師或營養師的指示為準;本頁僅供衛教參考。
-final_note: 這四個階段通常會依身體恢復狀況「漸進式」調整,不一定要從第一階段開始,也不是每個人都會經歷全部四個階段。
+intro: { zh: "手術恢復、腸胃檢查、牙口不好……醫院飲食常會依身體狀況分階段調整質地。這裡整理四種最常見的「漸進式」飲食,說明每個階段在吃什麼、為什麼這樣安排,以及需要留意的地方。", en: "After surgery, around stomach or bowel examinations or with chewing problems, hospital meals often change texture in stages. These are the four most common progressive diets: what you eat at each stage, why, and what to watch for.", id: "Setelah operasi, sekitar pemeriksaan lambung atau usus, atau saat sulit mengunyah, tekstur makanan rumah sakit sering diubah bertahap. Berikut empat diet bertahap yang paling umum: apa yang dimakan, alasannya, dan hal yang perlu diperhatikan.", vi: "Sau phẫu thuật, khi nội soi dạ dày, ruột hoặc khó nhai, thức ăn bệnh viện thường được đổi độ đặc theo từng giai đoạn. Dưới đây là bốn chế độ ăn tăng dần phổ biến nhất: ăn gì, vì sao và cần lưu ý gì." }
+disclaimer: { zh: "實際該從哪個階段開始、何時可以進階,請以主治醫師或營養師的指示為準;本頁僅供衛教參考。", en: "Your doctor or dietitian decides which stage you start at and when you move up. This page is for education only.", id: "Dokter atau ahli gizi yang menentukan tahap awal dan kapan naik tahap. Halaman ini hanya untuk edukasi.", vi: "Bác sĩ hoặc chuyên viên dinh dưỡng quyết định giai đoạn bắt đầu và khi nào chuyển tiếp. Trang này chỉ để tham khảo." }
+final_note: { zh: "這四個階段通常會依身體恢復狀況「漸進式」調整,不一定要從第一階段開始,也不是每個人都會經歷全部四個階段。", en: "The stages usually progress as you recover. You may not start at stage 1, and not everyone goes through all four.", id: "Tahapan biasanya naik sesuai pemulihan. Tidak selalu mulai dari tahap 1, dan tidak semua orang melalui keempatnya.", vi: "Các giai đoạn thường tăng dần theo sức hồi phục. Không nhất thiết bắt đầu từ giai đoạn 1 và không phải ai cũng trải qua cả bốn." }
 stages:
   - id: stage-1
-    tag: 01・質地最清澈
+    tag: { zh: "01・質地最清澈", en: "01 · Clearest", id: "01 · Paling bening", vi: "01 · Trong nhất" }
     icon: water_drop
-    title: 清流質飲食
+    title: { zh: "清流質飲食", en: "Clear liquid diet", id: "Diet cair jernih", vi: "Chế độ lỏng trong" }
     subtitle: Clear Liquid Diet
-    desc: 只含完全透明、幾乎無渣的液體——倒進杯子裡,光線可以直接穿透。腸胃道幾乎不需要消化就能吸收,吃下去之後也不太會在腸道裡留下殘渣。
+    desc: { zh: "只含完全透明、幾乎無渣的液體——倒進杯子裡,光線可以直接穿透。腸胃道幾乎不需要消化就能吸收,吃下去之後也不太會在腸道裡留下殘渣。", en: "Only clear liquids with almost no residue: light passes straight through the glass. They need hardly any digestion and leave little behind in the bowel.", id: "Hanya cairan bening tanpa ampas: cahaya bisa menembus gelas. Hampir tidak perlu dicerna dan tidak banyak meninggalkan sisa di usus.", vi: "Chỉ gồm chất lỏng trong, gần như không có cặn: ánh sáng xuyên qua được ly. Hầu như không cần tiêu hóa và ít để lại cặn trong ruột." }
     info:
-      - title: 什麼時候會吃到
-        desc: 腸胃手術剛結束後的第一餐;腸胃鏡、大腸鏡檢查前後。
-      - title: 挑選原則
-        desc: 拿起來對著光看,看得穿就對了。避免任何果肉、菜渣、油花。
+      - title: { zh: "什麼時候會吃到", en: "When you get it", id: "Kapan diberikan", vi: "Khi nào được ăn" }
+        desc: { zh: "腸胃手術剛結束後的第一餐;腸胃鏡、大腸鏡檢查前後。", en: "The first meal after stomach or bowel surgery; before and after gastroscopy or colonoscopy.", id: "Makanan pertama setelah operasi lambung atau usus; sebelum dan sesudah gastroskopi atau kolonoskopi.", vi: "Bữa đầu sau phẫu thuật dạ dày, ruột; trước và sau nội soi dạ dày hoặc đại tràng." }
+      - title: { zh: "挑選原則", en: "How to choose", id: "Cara memilih", vi: "Cách chọn" }
+        desc: { zh: "拿起來對著光看,看得穿就對了。避免任何果肉、菜渣、油花。", en: "Hold it to the light: if you can see through it, it is fine. Avoid pulp, vegetable bits and oil.", id: "Lihat ke arah cahaya: jika tembus pandang, boleh. Hindari ampas buah, sisa sayur, dan minyak.", vi: "Giơ lên trước ánh sáng: nhìn xuyên qua được là đúng. Tránh tép trái cây, xác rau và váng dầu." }
     foods:
-      - 米湯
-      - 過濾果汁(去果肉)
-      - 運動飲料
-      - 清高湯
-      - 蜂蜜水
-      - 無果粒果凍
+      - { zh: "米湯", en: "Rice water", id: "Air tajin", vi: "Nước cơm" }
+      - { zh: "過濾果汁(去果肉)", en: "Strained juice (no pulp)", id: "Jus saring (tanpa ampas)", vi: "Nước ép lọc (bỏ tép)" }
+      - { zh: "運動飲料", en: "Sports drink", id: "Minuman isotonik", vi: "Nước uống thể thao" }
+      - { zh: "清高湯", en: "Clear broth", id: "Kaldu bening", vi: "Nước dùng trong" }
+      - { zh: "蜂蜜水", en: "Honey water", id: "Air madu", vi: "Nước mật ong" }
+      - { zh: "無果粒果凍", en: "Jelly without fruit pieces", id: "Jeli tanpa potongan buah", vi: "Thạch không có miếng trái cây" }
   - id: stage-2
-    tag: 02・質地綿密流動
+    tag: { zh: "02・質地綿密流動", en: "02 · Smooth and runny", id: "02 · Lembut mengalir", vi: "02 · Mịn, chảy được" }
     icon: blender
-    title: 全流質飲食
+    title: { zh: "全流質飲食", en: "Full liquid diet", id: "Diet cair penuh", vi: "Chế độ lỏng hoàn toàn" }
     subtitle: Full Liquid Diet
-    desc: 比清流質濃稠一些,但室溫下仍是液態,用湯匙舀起來會緩緩流下。通常是清流質吃得順利之後的下一步,也適合咀嚼吞嚥比較吃力、但腸胃功能還不錯的人。
+    desc: { zh: "比清流質濃稠一些,但室溫下仍是液態,用湯匙舀起來會緩緩流下。通常是清流質吃得順利之後的下一步,也適合咀嚼吞嚥比較吃力、但腸胃功能還不錯的人。", en: "Thicker than clear liquids but still liquid at room temperature, pouring slowly off a spoon. Usually the next step after clear liquids, and suitable if chewing or swallowing is hard but digestion is good.", id: "Lebih kental dari cairan bening tetapi tetap cair pada suhu ruang, mengalir pelan dari sendok. Biasanya tahap setelah cairan jernih, juga cocok bila sulit mengunyah atau menelan tetapi pencernaan baik.", vi: "Đặc hơn chất lỏng trong nhưng vẫn lỏng ở nhiệt độ phòng, chảy chậm khỏi thìa. Thường là bước tiếp theo, cũng hợp với người khó nhai nuốt nhưng tiêu hóa tốt." }
     info:
-      - title: 什麼時候會吃到
-        desc: 清流質階段適應良好之後;咀嚼吞嚥困難但消化功能正常時。
-      - title: 進食方式
-        desc: 避免顆粒與纖維;可用吸管或湯匙小口慢慢喝。
+      - title: { zh: "什麼時候會吃到", en: "When you get it", id: "Kapan diberikan", vi: "Khi nào được ăn" }
+        desc: { zh: "清流質階段適應良好之後;咀嚼吞嚥困難但消化功能正常時。", en: "After clear liquids go well; when chewing or swallowing is difficult but digestion is normal.", id: "Setelah cairan jernih diterima dengan baik; saat sulit mengunyah atau menelan tetapi pencernaan normal.", vi: "Sau khi dung nạp tốt chất lỏng trong; khi khó nhai nuốt nhưng tiêu hóa bình thường." }
+      - title: { zh: "進食方式", en: "How to eat", id: "Cara makan", vi: "Cách ăn" }
+        desc: { zh: "避免顆粒與纖維;可用吸管或湯匙小口慢慢喝。", en: "Avoid lumps and fibre. Take small sips slowly with a straw or spoon.", id: "Hindari butiran dan serat. Minum sedikit demi sedikit dengan sedotan atau sendok.", vi: "Tránh hạt và chất xơ. Dùng ống hút hoặc thìa, uống từng ngụm nhỏ." }
     foods:
-      - 牛奶
-      - 豆漿
-      - 布丁
-      - 冰淇淋
-      - 米漿
-      - 過篩濃湯
-      - 打散蒸蛋
+      - { zh: "牛奶", en: "Milk", id: "Susu", vi: "Sữa" }
+      - { zh: "豆漿", en: "Soy milk", id: "Susu kedelai", vi: "Sữa đậu nành" }
+      - { zh: "布丁", en: "Pudding", id: "Puding", vi: "Bánh flan" }
+      - { zh: "冰淇淋", en: "Ice cream", id: "Es krim", vi: "Kem" }
+      - { zh: "米漿", en: "Rice and peanut milk", id: "Susu beras kacang", vi: "Sữa gạo đậu phộng" }
+      - { zh: "過篩濃湯", en: "Sieved cream soup", id: "Sup kental saring", vi: "Súp đặc đã rây" }
+      - { zh: "打散蒸蛋", en: "Whisked steamed egg", id: "Telur kukus dihancurkan", vi: "Trứng hấp đánh tan" }
   - id: stage-3
-    tag: 03・介於液體與固體之間
+    tag: { zh: "03・介於液體與固體之間", en: "03 · Between liquid and solid", id: "03 · Antara cair dan padat", vi: "03 · Giữa lỏng và đặc" }
     icon: soup_kitchen
-    title: 半流質飲食
-    subtitle: Soft / Semi-Liquid Diet
-    desc: 質地綿密、好咀嚼好吞嚥,介於液體和固體之間,像是煮得綿密的稀飯,或搗成泥狀的食物。這是全流質過渡到一般飲食很重要的中間站。
+    title: { zh: "半流質飲食", en: "Semi-liquid diet", id: "Diet lunak cair", vi: "Chế độ bán lỏng" }
+    subtitle: Semi-Liquid Diet
+    desc: { zh: "質地綿密、好咀嚼好吞嚥,介於液體和固體之間,像是煮得綿密的稀飯,或搗成泥狀的食物。這是全流質過渡到一般飲食很重要的中間站。", en: "Soft and easy to chew and swallow, such as well-cooked porridge or mashed food. An important step from full liquids to normal meals.", id: "Lembut, mudah dikunyah dan ditelan, seperti bubur halus atau makanan yang dilumatkan. Tahap penting dari cairan penuh menuju makanan biasa.", vi: "Mềm mịn, dễ nhai nuốt, như cháo nhừ hoặc thức ăn nghiền. Bước chuyển quan trọng từ lỏng hoàn toàn sang ăn thường." }
     info:
-      - title: 什麼時候會吃到
-        desc: 牙口不好、剛拔牙、輕度吞嚥困難;由全流質往普通飲食過渡時。
-      - title: 準備原則
-        desc: 食物需切碎或搗成泥狀,避免帶殼帶刺、過硬的顆粒食材。
+      - title: { zh: "什麼時候會吃到", en: "When you get it", id: "Kapan diberikan", vi: "Khi nào được ăn" }
+        desc: { zh: "牙口不好、剛拔牙、輕度吞嚥困難;由全流質往普通飲食過渡時。", en: "Weak teeth, after a tooth extraction or mild swallowing difficulty; when moving from full liquids to normal food.", id: "Gigi lemah, baru cabut gigi, atau sedikit sulit menelan; saat beralih dari cair penuh ke makanan biasa.", vi: "Răng yếu, mới nhổ răng hoặc hơi khó nuốt; khi chuyển từ lỏng sang ăn thường." }
+      - title: { zh: "準備原則", en: "How to prepare", id: "Cara menyiapkan", vi: "Cách chuẩn bị" }
+        desc: { zh: "食物需切碎或搗成泥狀,避免帶殼帶刺、過硬的顆粒食材。", en: "Chop or mash food. Avoid shells, bones and hard pieces.", id: "Cincang atau lumatkan makanan. Hindari kulit keras, duri, dan butiran keras.", vi: "Băm nhỏ hoặc nghiền. Tránh đồ còn vỏ, xương và hạt cứng." }
     foods:
-      - 稀飯
-      - 蒸蛋
-      - 嫩豆腐
-      - 絞肉粥
-      - 南瓜濃湯
-      - 搗泥根莖蔬菜
+      - { zh: "稀飯", en: "Porridge", id: "Bubur", vi: "Cháo" }
+      - { zh: "蒸蛋", en: "Steamed egg", id: "Telur kukus", vi: "Trứng hấp" }
+      - { zh: "嫩豆腐", en: "Silken tofu", id: "Tahu sutra", vi: "Đậu hũ non" }
+      - { zh: "絞肉粥", en: "Minced meat porridge", id: "Bubur daging cincang", vi: "Cháo thịt băm" }
+      - { zh: "南瓜濃湯", en: "Pumpkin soup", id: "Sup labu", vi: "Súp bí đỏ" }
+      - { zh: "搗泥根莖蔬菜", en: "Mashed root vegetables", id: "Umbi-umbian lumat", vi: "Rau củ nghiền" }
   - id: stage-4
-    tag: 04・已是固體,軟嫩好入口
+    tag: { zh: "04・已是固體,軟嫩好入口", en: "04 · Solid but tender", id: "04 · Padat tapi empuk", vi: "04 · Đặc nhưng mềm" }
     icon: restaurant
-    title: 軟質飲食
+    title: { zh: "軟質飲食", en: "Soft diet", id: "Diet lunak", vi: "Chế độ ăn mềm" }
     subtitle: Soft Diet
-    desc: 已經是固體食物,但煮得軟爛、切成小塊,讓咀嚼變得輕鬆。適合牙口比較不好、但腸胃消化功能正常的人,也常見於銀髮族的日常飲食安排。
+    desc: { zh: "已經是固體食物,但煮得軟爛、切成小塊,讓咀嚼變得輕鬆。適合牙口比較不好、但腸胃消化功能正常的人,也常見於銀髮族的日常飲食安排。", en: "Solid food cooked until tender and cut small so it is easy to chew. For people with weak teeth but normal digestion, and common for older adults.", id: "Makanan padat yang dimasak empuk dan dipotong kecil agar mudah dikunyah. Untuk yang giginya lemah tetapi pencernaannya normal, juga umum bagi lansia.", vi: "Thức ăn đặc nấu mềm, cắt nhỏ cho dễ nhai. Hợp với người răng yếu nhưng tiêu hóa bình thường, thường dùng cho người cao tuổi." }
     info:
-      - title: 什麼時候會吃到
-        desc: 銀髮族日常飲食;牙口不佳但腸胃功能正常者。
-      - title: 準備原則
-        desc: 避免堅果種子、生菜梗、帶骨帶刺食材,以及過硬過韌的肉類。
+      - title: { zh: "什麼時候會吃到", en: "When you get it", id: "Kapan diberikan", vi: "Khi nào được ăn" }
+        desc: { zh: "銀髮族日常飲食;牙口不佳但腸胃功能正常者。", en: "Everyday meals for older adults; weak teeth with normal digestion.", id: "Makanan sehari-hari lansia; gigi lemah dengan pencernaan normal.", vi: "Bữa ăn hằng ngày của người cao tuổi; răng yếu nhưng tiêu hóa bình thường." }
+      - title: { zh: "準備原則", en: "How to prepare", id: "Cara menyiapkan", vi: "Cách chuẩn bị" }
+        desc: { zh: "避免堅果種子、生菜梗、帶骨帶刺食材,以及過硬過韌的肉類。", en: "Avoid nuts, seeds, raw vegetable stems, bones and tough meat.", id: "Hindari kacang, biji, batang sayur mentah, tulang, duri, dan daging alot.", vi: "Tránh các loại hạt, cọng rau sống, xương và thịt dai cứng." }
     foods:
-      - 軟飯
-      - 清蒸魚肉
-      - 燉煮嫩肉
-      - 煮軟葉菜
-      - 豆腐
-      - 南瓜地瓜
+      - { zh: "軟飯", en: "Soft rice", id: "Nasi lembek", vi: "Cơm mềm" }
+      - { zh: "清蒸魚肉", en: "Steamed fish", id: "Ikan kukus", vi: "Cá hấp" }
+      - { zh: "燉煮嫩肉", en: "Stewed tender meat", id: "Daging rebus empuk", vi: "Thịt hầm mềm" }
+      - { zh: "煮軟葉菜", en: "Well-cooked leafy greens", id: "Sayuran daun rebus lunak", vi: "Rau lá nấu mềm" }
+      - { zh: "豆腐", en: "Tofu", id: "Tahu", vi: "Đậu hũ" }
+      - { zh: "南瓜地瓜", en: "Pumpkin and sweet potato", id: "Labu dan ubi", vi: "Bí đỏ, khoai lang" }

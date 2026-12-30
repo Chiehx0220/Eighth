@@ -2,13 +2,15 @@
 layout: layouts/base.njk
 title: "自費項目"
 permalink: /self-pay/
-scripts: [self-pay]
+pageScript: self-pay
+titleKey: title.selfpay
 ---
-<div class="cats" role="group" aria-label="分類">
+{% import "l10n.njk" as l10n %}
+<div class="cats" role="group" aria-label="分類" data-i18n-aria="selfpay.cats">
   {% for group in selfpay.groups %}
   <button type="button" class="cat-tab" data-cat="{{ loop.index0 }}" aria-pressed="false">
     <span class="material-symbols-outlined" aria-hidden="true">{{ group.icon or "category" }}</span>
-    <span>{{ group.category }}</span>
+    <span {{ l10n.text(group.category) }}>{{ group.category.zh }}</span>
   </button>
   {% endfor %}
 </div>
@@ -17,24 +19,24 @@ scripts: [self-pay]
   <div class="receipt__paper">
     <label class="receipt__search">
       <span class="material-symbols-outlined" aria-hidden="true">search</span>
-      <input type="search" id="price-search" placeholder="輸入品項名稱" aria-label="搜尋品項" autocomplete="off">
+      <input type="search" id="price-search" placeholder="輸入品項名稱" data-i18n-placeholder="selfpay.search" aria-label="搜尋品項" data-i18n-aria="selfpay.searchLabel" autocomplete="off">
     </label>
 
     {% for group in selfpay.groups %}
     {% set groupIndex = loop.index0 %}
     <section class="price-group" data-cat="{{ groupIndex }}">
-      <h2 class="price-group__title">{{ group.category }}</h2>
+      <h2 class="price-group__title" {{ l10n.text(group.category) }}>{{ group.category.zh }}</h2>
       <ul>
         {% for item in group.items %}
-        <li class="price-item" data-name="{{ item.name }}">
-          <span class="price-item__name">{{ item.name }}{% if item.images and item.images.length %}<button type="button" class="price-item__photo" data-name="{{ item.name }}" data-target="item-images-{{ groupIndex }}-{{ loop.index0 }}" aria-label="查看「{{ item.name }}」參考圖片"><span class="material-symbols-outlined" aria-hidden="true">photo_camera</span></button>{% endif %}</span>
+        <li class="price-item" data-name="{{ item.name.zh }} {{ item.name.en }} {{ item.name.id }} {{ item.name.vi }}">
+          <span class="price-item__name"><span id="item-name-{{ groupIndex }}-{{ loop.index0 }}" {{ l10n.text(item.name) }}>{{ item.name.zh }}</span>{% if item.images and item.images.length %}<button type="button" class="price-item__photo" id="item-view-{{ groupIndex }}-{{ loop.index0 }}" aria-labelledby="item-view-{{ groupIndex }}-{{ loop.index0 }} item-name-{{ groupIndex }}-{{ loop.index0 }}" data-target="item-images-{{ groupIndex }}-{{ loop.index0 }}" aria-label="查看參考圖片" data-i18n-aria="selfpay.view"><span class="material-symbols-outlined" aria-hidden="true">photo_camera</span></button>{% endif %}</span>
           <span class="price-item__dots" aria-hidden="true"></span>
-          <span class="price-item__price"><b>{{ item.price }}</b>元／{{ item.unit }}</span>
+          <span class="price-item__price"><b>{{ item.price }}</b><span data-i18n="selfpay.yuan">元</span>／<span {{ l10n.text(item.unit) }}>{{ item.unit.zh }}</span></span>
           {% if item.images and item.images.length %}
           <template id="item-images-{{ groupIndex }}-{{ loop.index0 }}">
             <div class="gallery__track">
               {% for src in item.images %}
-              <img src="{{ src | url }}" alt="{{ item.name }}參考圖片{{ loop.index }}" class="gallery__photo">
+              <img src="{{ src | url }}" alt="" class="gallery__photo">
               {% endfor %}
             </div>
             {% if item.images.length > 1 %}
@@ -51,8 +53,8 @@ scripts: [self-pay]
       </ul>
     </section>
     {% endfor %}
-    <p class="receipt__empty" id="price-empty" hidden>找不到這個品項,請洽護理站。</p>
-    {% if selfpay.disclaimer %}<p class="receipt__note soft">{{ selfpay.disclaimer }}</p>{% endif %}
+    <p class="receipt__empty" id="price-empty" data-i18n="selfpay.empty" hidden>找不到這個品項,請洽護理站。</p>
+    {% if selfpay.disclaimer.zh %}<p class="receipt__note soft" {{ l10n.text(selfpay.disclaimer) }}>{{ selfpay.disclaimer.zh }}</p>{% endif %}
   </div>
 </div>
 
@@ -60,6 +62,6 @@ scripts: [self-pay]
   <h2 class="sheet__title" id="item-image-title"></h2>
   <div id="item-image-body"></div>
   <div class="sheet__actions">
-    <button type="button" class="btn btn--text" id="item-image-close">關閉</button>
+    <button type="button" class="btn btn--text" id="item-image-close" data-i18n="selfpay.close">關閉</button>
   </div>
 </dialog>

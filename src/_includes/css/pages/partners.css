@@ -5,8 +5,9 @@
 .flyer__logo { flex: 0 0 48px; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--tint); color: var(--tone); object-fit: cover; }
 .flyer__head h2 { font-size: 1.15rem; }
 .flyer__note { margin-top: 10px; font-size: 0.85rem; }
-.flyer__address { display: flex; gap: 4px; margin-top: 8px; }
-.flyer__address .material-symbols-outlined { font-size: 16px; }
+.flyer__address { margin-top: 8px; }
+.flyer__address a { display: inline-flex; align-items: center; gap: 4px; padding-block: 6px; color: inherit; text-decoration: none; }
+.flyer__address .material-symbols-outlined { font-size: 16px; line-height: 1; }
 
 .stubs { display: flex; flex-wrap: nowrap; }
 .stubs > a {
@@ -14,8 +15,8 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center;
   padding: 10px 6px 14px; background: var(--paper); color: var(--tone); text-decoration: none; text-align: center;
 }
-.stubs > a:first-child { border-bottom-left-radius: var(--radius); }
-.stubs > a:last-child { border-bottom-right-radius: var(--radius); }
+.stubs:last-child > a:first-child { border-bottom-left-radius: var(--radius); }
+.stubs:last-child > a:last-child { border-bottom-right-radius: var(--radius); }
 .stubs > a:focus-visible { outline-offset: -4px; }
 .stubs > a b { font-size: min(1.05rem, 4.6vw); white-space: nowrap; }
 .stubs > a span { font-size: 0.68rem; color: var(--ink-soft); }

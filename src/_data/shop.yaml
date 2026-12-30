@@ -1,0 +1,48 @@
+name: { zh: "院內商店", en: "In-hospital shops", id: "Toko di rumah sakit", vi: "Cửa hàng trong bệnh viện" }
+note: { zh: "國定假日時間可能不同", en: "Hours may differ on public holidays", id: "Jam buka pada hari libur nasional dapat berbeda", vi: "Giờ mở cửa ngày lễ có thể khác" }
+list:
+  - name: { zh: "維康", en: "Wellcare (維康)", id: "Wellcare (維康)", vi: "Wellcare (維康)" }
+    logo: /assets/uploads/logo-wellcare.webp
+    icon: medical_services
+    location: { zh: "航空醫學大樓1F", en: "Aviation Medicine Building, 1F", id: "Gedung Kedokteran Penerbangan, Lt. 1", vi: "Tòa nhà Y học Hàng không, tầng 1" }
+    sells: { zh: "醫材店", en: "Medical store", id: "Toko alat kesehatan", vi: "Cửa hàng thiết bị y tế" }
+    hours:
+      - { days: { zh: "平日", en: "Mon–Fri", id: "Sen–Jum", vi: "T2–T6" }, open: "08:00", close: "21:00" }
+      - { days: { zh: "週六", en: "Sat", id: "Sabtu", vi: "Thứ 7" }, open: "08:00", close: "13:00" }
+      - { days: { zh: "週日", en: "Sunday", id: "Minggu", vi: "Chủ nhật" } }
+  - name: { zh: "萊爾富", en: "Hi-Life (萊爾富)", id: "Hi-Life (萊爾富)", vi: "Hi-Life (萊爾富)" }
+    logo: /assets/uploads/logo-hilife.webp
+    icon: storefront
+    location: { zh: "航空醫學大樓1F", en: "Aviation Medicine Building, 1F", id: "Gedung Kedokteran Penerbangan, Lt. 1", vi: "Tòa nhà Y học Hàng không, tầng 1" }
+    sells: { zh: "便利商店", en: "Convenience store", id: "Minimarket", vi: "Cửa hàng tiện lợi" }
+    hours:
+      - { days: { zh: "平日", en: "Mon–Fri", id: "Sen–Jum", vi: "T2–T6" }, open: "07:00", close: "21:00" }
+      - { days: { zh: "週六", en: "Sat", id: "Sabtu", vi: "Thứ 7" }, open: "07:00", close: "13:00" }
+      - { days: { zh: "週日", en: "Sunday", id: "Minggu", vi: "Chủ nhật" } }
+  - name: { zh: "菓子房", en: "Guozifang (菓子房)", id: "Guozifang (菓子房)", vi: "Guozifang (菓子房)" }
+    logo: /assets/uploads/logo-guozifang.webp
+    icon: local_florist
+    location: { zh: "醫療大樓（舊大樓）1F", en: "Medical Building (old wing), 1F", id: "Gedung Medis (gedung lama), Lt. 1", vi: "Tòa nhà Y tế (tòa cũ), tầng 1" }
+    sells: { zh: "花藝店", en: "Florist", id: "Toko bunga", vi: "Tiệm hoa" }
+    hours:
+      - { days: { zh: "平日", en: "Mon–Fri", id: "Sen–Jum", vi: "T2–T6" }, open: "10:00", close: "17:00" }
+      - { days: { zh: "週六", en: "Sat", id: "Sabtu", vi: "Thứ 7" }, open: "10:00", close: "13:00" }
+      - { days: { zh: "週日", en: "Sunday", id: "Minggu", vi: "Chủ nhật" } }
+  - name: { zh: "岩島成", en: "Yan Dao Cheng (岩島成)", id: "Yan Dao Cheng (岩島成)", vi: "Yan Dao Cheng (岩島成)" }
+    logo: /assets/uploads/logo-yandaocheng.webp
+    icon: bakery_dining
+    location: { zh: "醫療大樓（舊大樓）1F", en: "Medical Building (old wing), 1F", id: "Gedung Medis (gedung lama), Lt. 1", vi: "Tòa nhà Y tế (tòa cũ), tầng 1" }
+    sells: { zh: "烘焙店", en: "Bakery", id: "Toko roti", vi: "Tiệm bánh" }
+    hours:
+      - { days: { zh: "平日", en: "Mon–Fri", id: "Sen–Jum", vi: "T2–T6" }, open: "08:00", close: "19:00" }
+      - { days: { zh: "週六", en: "Sat", id: "Sabtu", vi: "Thứ 7" }, open: "08:00", close: "13:00" }
+      - { days: { zh: "週日", en: "Sunday", id: "Minggu", vi: "Chủ nhật" } }
+  - name: { zh: "中一排骨", en: "The One (中一排骨)", id: "The One (中一排骨)", vi: "The One (中一排骨)" }
+    logo: /assets/uploads/logo-theone.webp
+    icon: restaurant
+    location: { zh: "醫療大樓（舊大樓）1F", en: "Medical Building (old wing), 1F", id: "Gedung Medis (gedung lama), Lt. 1", vi: "Tòa nhà Y tế (tòa cũ), tầng 1" }
+    sells: { zh: "簡餐店", en: "Lunch box shop", id: "Nasi kotak", vi: "Quán cơm hộp" }
+    hours:
+      - { days: { zh: "平日", en: "Mon–Fri", id: "Sen–Jum", vi: "T2–T6" }, open: "11:00", close: "13:00" }
+      - { days: { zh: "週六", en: "Sat", id: "Sabtu", vi: "Thứ 7" }, open: "11:00", close: "13:00" }
+      - { days: { zh: "週日", en: "Sunday", id: "Minggu", vi: "Chủ nhật" } }

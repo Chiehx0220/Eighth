@@ -42,3 +42,5 @@
 .gallery__dots { display: flex; justify-content: center; gap: 8px; margin-top: 10px; }
 .gallery__dot { width: 10px; height: 10px; padding: 0; border: 0; border-radius: 50%; background: var(--rule); cursor: pointer; }
 .gallery__dot.is-active { background: var(--tone); }
+/* 非 CJK:取消字距 */
+html:not([lang="zh-Hant"]) .price-group__title { letter-spacing: normal; }

@@ -2,12 +2,14 @@
 layout: layouts/base.njk
 title: "飲食衛教"
 permalink: /dining/diet-guide/
+titleKey: title.dietGuide
 ---
-<p class="lede">{{ dietGuide.intro }}</p>
-<div class="slip"><p class="leaf leaf--tint" style="font-size:.82rem">{{ dietGuide.disclaimer }}</p></div>
+{% import "l10n.njk" as l10n %}
+<p class="lede" {{ l10n.text(dietGuide.intro) }}>{{ dietGuide.intro.zh }}</p>
+<div class="slip"><p class="leaf leaf--tint" style="font-size:.82rem" {{ l10n.text(dietGuide.disclaimer) }}>{{ dietGuide.disclaimer.zh }}</p></div>
 
-<nav class="jump" aria-label="快速跳到階段">
-  {% for stage in dietGuide.stages %}<a href="#{{ stage.id }}" class="chip">{{ stage.title }}</a>{% endfor %}
+<nav class="jump" aria-label="快速跳到階段" data-i18n-aria="diet.jump">
+  {% for stage in dietGuide.stages %}<a href="#{{ stage.id }}" class="chip" {{ l10n.text(stage.title) }}>{{ stage.title.zh }}</a>{% endfor %}
 </nav>
 
 {% for stage in dietGuide.stages %}
@@ -17,22 +19,22 @@ permalink: /dining/diet-guide/
     <div class="stage__head">
       <span class="material-symbols-outlined" aria-hidden="true">{{ stage.icon }}</span>
       <div>
-        <h2>{{ stage.title }}</h2>
-        <p>{{ stage.tag }}・{{ stage.subtitle }}</p>
+        <h2 {{ l10n.text(stage.title) }}>{{ stage.title.zh }}</h2>
+        <p><span {{ l10n.text(stage.tag) }}>{{ stage.tag.zh }}</span><span class="stage__sub">・{{ stage.subtitle }}</span></p>
       </div>
     </div>
     <div class="thickness" aria-hidden="true">{% for other in dietGuide.stages %}<i{% if loop.index <= level %} class="is-on"{% endif %}></i>{% endfor %}</div>
   </header>
   <div class="leaf">
-    <p class="stage__desc">{{ stage.desc }}</p>
+    <p class="stage__desc" {{ l10n.text(stage.desc) }}>{{ stage.desc.zh }}</p>
     <dl class="lines stage__info">
-      {% for block in stage.info %}<div><dt>{{ block.title }}</dt><dd>{{ block.desc }}</dd></div>{% endfor %}
+      {% for block in stage.info %}<div><dt {{ l10n.text(block.title) }}>{{ block.title.zh }}</dt><dd {{ l10n.text(block.desc) }}>{{ block.desc.zh }}</dd></div>{% endfor %}
     </dl>
   </div>
   <div class="perf"></div>
   <ul class="leaf stage__foods">
-    {% for food in stage.foods %}<li class="chip chip--tint">{{ food }}</li>{% endfor %}
+    {% for food in stage.foods %}<li class="chip chip--tint" {{ l10n.text(food) }}>{{ food.zh }}</li>{% endfor %}
   </ul>
 </section>
 {% endfor %}
-<p class="lede">{{ dietGuide.final_note }}</p>
+<p class="lede" {{ l10n.text(dietGuide.final_note) }}>{{ dietGuide.final_note.zh }}</p>

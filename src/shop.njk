@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+title: "購物"
+permalink: /shop/
+titleKey: home.shop
+---
+{% import "l10n.njk" as l10n %}
+<h2 class="section-title" {{ l10n.text(shop.name) }}>{{ shop.name.zh }}</h2>
+{% set board = shop.list | shopBoard %}
+
+{% for group in board.groups %}
+<section class="slip shops" style="--days:{{ board.columns.length }}">
+  <header class="leaf leaf--tint shops__head">
+    <h3 {{ l10n.text(group.location) }}>{{ group.location.zh }}</h3>
+    {% for day in board.columns %}<span aria-hidden="true" {{ l10n.text(day) }}>{{ day.zh }}</span>{% endfor %}
+  </header>
+  <ul>
+    {% for store in group.stores %}
+    {% if not loop.first %}<li class="perf" aria-hidden="true"></li>{% endif %}
+    <li class="leaf shop">
+      {% if store.logo %}
+      <img src="{{ store.logo | url }}" alt="" class="shop__logo" loading="lazy" decoding="async">
+      {% else %}
+      <span class="material-symbols-outlined shop__logo" aria-hidden="true">{{ store.icon or "storefront" }}</span>
+      {% endif %}
+      <div class="shop__id">
+        <h4 class="shop__name" {{ l10n.text(store.name) }}>{{ store.name.zh }}</h4>
+        <p class="soft shop__sells" {{ l10n.text(store.sells) }}>{{ store.sells.zh }}</p>
+        {% if store.note.zh %}<p class="soft shop__sells" {{ l10n.text(store.note) }}>{{ store.note.zh }}</p>{% endif %}
+      </div>
+      {% for cell in store.cells %}
+      <p class="figure shop__time">
+        <span class="visually-hidden" {{ l10n.text(cell.day) }}>{{ cell.day.zh }}</span>
+        {% if cell.text %}<span>{{ cell.text }}</span>{% elif cell.listed %}<span class="shop__off" data-i18n="shop.closed">休息</span>{% else %}<span class="shop__off">—</span>{% endif %}
+      </p>
+      {% endfor %}
+    </li>
+    {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+
+<p class="soft shop__note">
+  {% for day in board.closed %}<span {{ l10n.text(day) }}>{{ day.zh }}</span>{% endfor %}
+  {% if shop.note.zh %}<span {{ l10n.text(shop.note) }}>{{ shop.note.zh }}</span>{% endif %}
+</p>

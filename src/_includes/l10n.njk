@@ -1,0 +1,2 @@
+{# data-i18n-dynamic 屬性;缺譯回退 zh #}
+{% macro text(value) %}data-i18n-dynamic data-i18n-zh="{{ value.zh }}" data-i18n-en="{{ value.en or value.zh }}" data-i18n-id="{{ value.id or value.zh }}" data-i18n-vi="{{ value.vi or value.zh }}"{% endmacro %}
