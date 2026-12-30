@@ -13,7 +13,6 @@
 
   --paper: #fbf7ea;
   --pulp: color-mix(in srgb, var(--paper) 45%, #fff);
-  --paper-lip: rgba(255, 255, 255, 0.95);
   --ink: #22362f;
   --ink-soft: #5d6b62;
   --rule: color-mix(in srgb, var(--ink) 18%, transparent);
@@ -53,7 +52,6 @@
 
   --paper: #243730;
   --pulp: #5d7267;
-  --paper-lip: rgba(255, 255, 255, 0.14);
   --ink: #f0ede0;
   --ink-soft: #b3bfb6;
 

@@ -1,0 +1,75 @@
+/* motion tokens;獨立檔:CleanCSS 不支援 @starting-style */
+:root {
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --fast: 160ms;
+  --base: 280ms;
+  --slow: 360ms;
+  --tear: 360ms;
+  --handover: 180ms;
+  --overlap: 60ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-group(*) { animation-duration: var(--slow); animation-timing-function: var(--ease); }
+  ::view-transition-old(*),
+  ::view-transition-new(*) { animation-duration: var(--base); animation-timing-function: var(--ease); }
+
+  /* 分頁左右接續 */
+  html[data-vt="next"]::view-transition-old(card) { animation: out-left var(--base) var(--ease) both; }
+  html[data-vt="next"]::view-transition-new(card) { animation: in-right var(--slow) var(--ease) both; }
+  html[data-vt="prev"]::view-transition-old(card) { animation: out-right var(--base) var(--ease) both; }
+  html[data-vt="prev"]::view-transition-new(card) { animation: in-left var(--slow) var(--ease) both; }
+
+  /* 日夜圓形擴散 */
+  html[data-vt="theme"]::view-transition-old(root) { animation: none; mix-blend-mode: normal; }
+  html[data-vt="theme"]::view-transition-new(root) { animation: reveal 700ms var(--ease) both; mix-blend-mode: normal; }
+
+  /* 按壓回饋 */
+  .btn, .round-btn, .tabs button, .cat-tab { transition: transform var(--fast) var(--ease), background-color var(--base), color var(--base), border-color var(--base); }
+  .btn:active:not(:disabled), .round-btn:active, .tabs button:active, .cat-tab:active { transform: scale(0.95); }
+  .ticket-row { transition: background-color var(--base); }
+  .ticket-row:active { background: color-mix(in srgb, var(--ink) 12%, transparent); }
+
+  /* 彈窗進出 */
+  .sheet {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+    transition: opacity var(--base) var(--ease), transform var(--base) var(--ease), overlay var(--base) allow-discrete, display var(--base) allow-discrete;
+  }
+  .sheet[open] { opacity: 1; transform: none; }
+  .sheet::backdrop {
+    background: transparent;
+    transition: background-color var(--base), overlay var(--base) allow-discrete, display var(--base) allow-discrete;
+  }
+  .sheet[open]::backdrop { background: rgba(8, 18, 13, 0.6); }
+  @starting-style {
+    .sheet[open] { opacity: 0; transform: translateY(28px) scale(0.97); }
+    .sheet[open]::backdrop { background: transparent; }
+  }
+
+  /* 選單進出 */
+  .menu { transform-origin: top right; transition: opacity var(--fast), transform var(--fast) var(--ease), display var(--fast) allow-discrete; }
+  .menu[hidden] { display: none; opacity: 0; transform: translateY(-6px) scale(0.92); }
+  @starting-style {
+    .menu:not([hidden]) { opacity: 0; transform: translateY(-6px) scale(0.92); }
+  }
+
+  /* 摺疊展開 */
+  details { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: block-size var(--base) var(--ease), opacity var(--base), content-visibility var(--base) allow-discrete;
+  }
+  details[open]::details-content { block-size: auto; opacity: 1; }
+}
+
+@keyframes out-left { to { opacity: 0; transform: translateX(-36%); } }
+@keyframes out-right { to { opacity: 0; transform: translateX(36%); } }
+@keyframes in-left { from { opacity: 0; transform: translateX(-36%); } }
+@keyframes in-right { from { opacity: 0; transform: translateX(36%); } }
+@keyframes reveal {
+  from { clip-path: circle(0 at var(--reveal-x, 100%) var(--reveal-y, 0)); }
+  to { clip-path: circle(150vmax at var(--reveal-x, 100%) var(--reveal-y, 0)); }
+}

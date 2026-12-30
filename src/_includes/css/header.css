@@ -2,6 +2,7 @@
 
 .site-header {
   position: relative;
+  z-index: 10; /* stacking context:選單置頂 */
   min-height: 168px;
   background: var(--scene-sky);
   color: var(--ink);
@@ -80,6 +81,7 @@
   border-radius: 8px;
   background: none;
   text-align: left;
+  white-space: nowrap;
   cursor: pointer;
 }
 .lang-menu__item:hover { background: var(--wash); }

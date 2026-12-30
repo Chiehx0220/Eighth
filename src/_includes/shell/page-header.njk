@@ -1,0 +1,13 @@
+{#- 內頁頁首:畫面層控制列為空槽 -#}
+<header class="site-header">
+  {% include "scene.njk" %}
+  <div class="site-header__row">
+    <div class="site-header__leading">
+      <button type="button" class="round-btn" {% if standalone %}id="page-back" data-fallback="{{ '/' | url }}"{% else %}data-back{% endif %} aria-label="返回上一頁" data-i18n-aria="back">
+        <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+      </button>
+      <h1 class="site-header__title"{% if titleKey %} data-i18n="{{ titleKey }}"{% endif %}>{{ title }}</h1>
+    </div>
+    {% if standalone %}{% include "shell/controls.njk" %}{% else %}<div class="controls"></div>{% endif %}
+  </div>
+</header>

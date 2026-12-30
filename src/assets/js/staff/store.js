@@ -52,7 +52,7 @@
       var submit = form.querySelector("button[type=submit]");
       var payload;
 
-      var sheet = UI.dialog(node, function () { form.reset(); });
+      var sheet = UI.dialog(node);
       document.getElementById(name + "-cancel").addEventListener("click", sheet.close);
       input.addEventListener("input", function () { error.hidden = true; });
 

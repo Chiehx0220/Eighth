@@ -1,0 +1,17 @@
+{#- 首頁層:全站共用常駐底層 -#}
+<header class="site-header site-header--home">
+  {% include "scene.njk" %}
+  <div class="site-header__row">
+    <a href="{{ '/' | url }}" class="brand" data-staff-url="{{ '/staff/' | url }}">
+      <span class="brand__kicker" data-i18n="hospital">三總松山分院</span>
+      <h1 class="brand__name" data-i18n="siteName">8 樓病房小幫手</h1>
+    </a>
+    {% include "shell/controls.njk" %}
+  </div>
+</header>
+<main id="main-content" class="page" data-home="{{ '/' | url }}" data-title="首頁 | {{ site.site_title }}">
+  <nav aria-label="主要功能" data-i18n-aria="home.nav">
+    {% set ticketGroups = home.groups %}
+    {% include "home/tickets.njk" %}
+  </nav>
+</main>

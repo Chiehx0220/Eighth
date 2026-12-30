@@ -5,7 +5,7 @@
 #staff-gate .btn { margin-top: 18px; }
 
 .greeting p { display: inline-block; padding: 4px 14px; border-radius: 999px; background: var(--accent); color: var(--on-accent); font-size: 0.8rem; }
-#staff-content > * + * { margin-top: 16px; }
+#staff-content > * + *:not(:where(dialog)) { margin-top: 16px; }
 
 .group-title { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 3px double var(--rule); font-size: 0.95rem; }
 .group-title .material-symbols-outlined { font-size: 20px; color: var(--tone); }

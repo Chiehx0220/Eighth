@@ -1,14 +1,29 @@
 /* 換病房 */
-(function () {
-  var cards = document.querySelectorAll(".room[data-room-type]");
-  var tabs = document.querySelectorAll("[data-room-tab]");
+Pages.define("rooms", function (root) {
+  var cards = root.querySelectorAll(".room[data-room-type]");
+  var tabs = root.querySelectorAll("[data-room-tab]");
 
   function show(type) {
     tabs.forEach(function (tab) { tab.setAttribute("aria-pressed", String(tab.dataset.roomTab === type)); });
     cards.forEach(function (card) { card.hidden = card.dataset.roomType !== type; });
   }
+  /* 房卡左右接續、膠囊滑移 */
+  function pressed() {
+    return Array.prototype.filter.call(tabs, function (tab) { return tab.getAttribute("aria-pressed") === "true"; })[0];
+  }
+  function mark(on) {
+    cards.forEach(function (card) { Motion.name(card, on && !card.hidden ? "card" : ""); });
+    tabs.forEach(function (tab) { Motion.name(tab, on && tab === pressed() ? "pill" : ""); });
+  }
+  function slide(type) {
+    var order = Array.prototype.map.call(tabs, function (tab) { return tab.dataset.roomTab; });
+    var from = pressed().dataset.roomTab;
+    if (from === type) return;
+    var kind = order.indexOf(type) > order.indexOf(from) ? "next" : "prev";
+    Motion.shared(kind, mark, function () { show(type); });
+  }
   tabs.forEach(function (tab) {
-    tab.addEventListener("click", function () { show(tab.dataset.roomTab); });
+    tab.addEventListener("click", function () { slide(tab.dataset.roomTab); });
   });
   if (tabs.length) show(tabs[tabs.length - 1].dataset.roomTab);
 
@@ -21,19 +36,22 @@
       return count + beds.filter(function (occupied) { return !occupied; }).length;
     }, 0);
   }
-  APP.api("/bed-status").then(function (status) {
-    cards.forEach(function (card) {
-      var group = status[KEYS[card.dataset.roomType]];
-      var stamp = card.querySelector(".stamp");
-      if (!group || !stamp) return;
-      var free = vacancy(group);
-      stamp.dataset.state = free === 0 ? "full" : free <= 2 ? "few" : "open";
-      stamp.textContent = free === 0 ? "客滿" : free <= 2 ? "剩 " + free + " 床" : "有空房";
-    });
-  }).catch(function () {});
+  function refresh() {
+    APP.api("/bed-status").then(function (status) {
+      cards.forEach(function (card) {
+        var group = status[KEYS[card.dataset.roomType]];
+        var stamp = card.querySelector(".stamp");
+        if (!group || !stamp) return;
+        var free = vacancy(group);
+        stamp.dataset.state = free === 0 ? "full" : free <= 2 ? "few" : "open";
+        I18n.set(stamp, "rooms." + stamp.dataset.state, { n: free });
+      });
+    }).catch(function () {});
+  }
 
   /* 自動輪播 */
-  document.querySelectorAll(".room-photos__track").forEach(function (track) {
+  var players = [];
+  root.querySelectorAll(".room-photos__track").forEach(function (track) {
     var slides = track.querySelectorAll("img");
     var dots = track.parentElement.querySelectorAll(".room-photos__dot");
     if (slides.length < 2) return;
@@ -52,15 +70,26 @@
     });
     track.addEventListener("pointerenter", stop);
     track.addEventListener("pointerleave", play);
-    document.addEventListener("visibilitychange", play);
-    play();
+    players.push({ play: play, stop: stop });
   });
 
-  var node = document.getElementById("room-request-dialog");
-  if (!node) return;
-  var form = document.getElementById("room-request-form");
-  var bed = document.getElementById("dialog-bed");
-  var name = document.getElementById("dialog-name");
+  /* 進場:空床更新、輪播;離場:停止 */
+  function enter() {
+    function resume() { players.forEach(function (player) { player.play(); }); }
+    refresh();
+    resume();
+    document.addEventListener("visibilitychange", resume);
+    return function () {
+      document.removeEventListener("visibilitychange", resume);
+      players.forEach(function (player) { player.stop(); });
+    };
+  }
+
+  var node = root.querySelector("#room-request-dialog");
+  if (!node) return enter;
+  var form = root.querySelector("#room-request-form");
+  var bed = root.querySelector("#dialog-bed");
+  var name = root.querySelector("#dialog-name");
   var fields = [bed, name];
   var submit = form.querySelector("button[type=submit]");
   var setStatus = UI.status(form);
@@ -71,20 +100,21 @@
     fields.forEach(function (field) { field.classList.remove("touched"); });
     setStatus();
   }
-  var sheet = UI.dialog(node, reset);
-  document.getElementById("dialog-cancel").addEventListener("click", sheet.close);
+  var sheet = UI.dialog(node);
+  root.querySelector("#dialog-cancel").addEventListener("click", sheet.close);
   fields.forEach(function (field) {
     field.addEventListener("blur", function () { field.classList.add("touched"); });
   });
 
-  document.querySelectorAll("[data-request]").forEach(function (button) {
+  root.querySelectorAll("[data-request]").forEach(function (button) {
     button.addEventListener("click", function () {
       reset();
       roomType = button.dataset.request;
-      document.getElementById("dialog-room-type").textContent = roomType;
-      document.getElementById("dialog-icon").textContent = roomType === "雙人房" ? "group" : "bed";
+      I18n.copy(button.closest(".room").querySelector("h2"), root.querySelector("#dialog-room-type"));
+      root.querySelector("#dialog-icon").textContent = roomType === "雙人房" ? "group" : "bed";
 
-      var placeholder = new Option("請選擇目前床號", "", true, true);
+      var placeholder = new Option("", "", true, true);
+      I18n.set(placeholder, "rooms.choose");
       placeholder.disabled = true;
       bed.replaceChildren(placeholder);
       JSON.parse(button.dataset.beds || "[]").forEach(function (label) { bed.add(new Option(label, label)); });
@@ -98,16 +128,17 @@
     e.preventDefault();
     fields.forEach(function (field) { field.classList.add("touched"); });
     if (!fields.every(function (field) { return field.checkValidity(); })) {
-      setStatus("warning", "請完整填寫目前床號與病患姓名。");
+      setStatus("warning", I18n.t("rooms.incomplete"));
       return;
     }
     submit.disabled = true;
     APP.api("/applications", "POST", { roomType: roomType, bedNumber: bed.value.trim(), patientName: name.value.trim() })
       .then(function () {
-        setStatus("success", "申請已送出,護理站將盡快為您安排。");
+        setStatus("success", I18n.t("rooms.sent"));
         setTimeout(sheet.close, 1500);
       })
-      .catch(function () { setStatus("error", "送出失敗,請稍後再試或洽護理站。"); })
+      .catch(function () { setStatus("error", I18n.t("rooms.failed")); })
       .finally(function () { submit.disabled = false; });
   });
-})();
+  return enter;
+});

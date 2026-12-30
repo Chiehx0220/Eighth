@@ -1,0 +1,23 @@
+{#- 顯示控制:全站一組 -#}
+<div class="controls">
+  <div class="menu-wrap">
+    <button type="button" id="display-toggle" class="round-btn round-btn--aa" aria-label="字體大小" aria-haspopup="true" aria-expanded="false" data-i18n-aria="fontGroup">Aa</button>
+    <div class="menu menu--sizes" id="display-menu" hidden>
+      <button type="button" id="font-smaller" class="round-btn" aria-label="縮小字體" data-i18n-aria="fontSmaller">
+        <span class="material-symbols-outlined" aria-hidden="true">text_decrease</span>
+      </button>
+      <button type="button" id="font-larger" class="round-btn" aria-label="放大字體" data-i18n-aria="fontLarger">
+        <span class="material-symbols-outlined" aria-hidden="true">text_increase</span>
+      </button>
+    </div>
+  </div>
+  <div class="menu-wrap">
+    <button type="button" id="lang-toggle" class="round-btn" aria-label="語言" aria-haspopup="true" aria-expanded="false" data-i18n-aria="language">
+      <span class="material-symbols-outlined" aria-hidden="true">translate</span>
+    </button>
+    <ul class="menu" id="lang-menu" role="menu" hidden></ul>
+  </div>
+  <button type="button" id="theme-toggle" class="round-btn" aria-label="切換日間/夜間模式" data-i18n-aria="theme">
+    <span class="material-symbols-outlined" id="theme-toggle-icon" aria-hidden="true">dark_mode</span>
+  </button>
+</div>

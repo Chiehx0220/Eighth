@@ -29,13 +29,13 @@
   }
 
   /* dialog 封裝 */
-  function dialog(node, onClose) {
+  function dialog(node) {
     function close() { node.close(); }
     node.addEventListener("click", function (e) {
       if (e.target === node) close();
     });
-    if (onClose) node.addEventListener("close", onClose);
-    return { open: function () { node.showModal(); }, close: close };
+    function open() { node.showModal(); }
+    return { open: open, close: close };
   }
 
   /* 表單狀態列 */
@@ -74,6 +74,26 @@
     return { go: go, next: function () { go(index + 1); } };
   }
 
+  /* 頁面生命週期:setup(單次)→ enter → leave */
+  var setups = {};
+  window.Pages = {
+    define: function (name, setup) { setups[name] = setup; },
+    setup: function (main) {
+      var setup = setups[main.dataset.page];
+      if (setup && !main.page) main.page = { enter: setup(main) };
+    },
+    enter: function (main) {
+      var page = main.page;
+      if (page && page.enter && !page.leave) page.leave = page.enter();
+    },
+    leave: function (main) {
+      var page = main.page;
+      main.querySelectorAll("dialog[open]").forEach(function (node) { node.close(); });
+      if (page && page.leave) page.leave();
+      if (page) page.leave = null;
+    }
+  };
+
   window.UI = { el: el, popup: popup, dialog: dialog, status: status, carousel: carousel };
 
   var displayToggle = document.getElementById("display-toggle");
@@ -89,7 +109,9 @@
   applyScale(scale);
   [["font-smaller", -0.15], ["font-larger", 0.15]].forEach(function (pair) {
     var button = document.getElementById(pair[0]);
-    if (button) button.addEventListener("click", function () { applyScale(scale + pair[1]); });
+    if (button) button.addEventListener("click", function () {
+      Motion.run("fade", function () { applyScale(scale + pair[1]); });
+    });
   });
 
   var themeIcon = document.getElementById("theme-toggle-icon");
@@ -102,8 +124,12 @@
   [document.getElementById("theme-toggle"), document.querySelector(".scene__sun")].forEach(function (control) {
     if (!control) return;
     control.addEventListener("click", function () {
-      setTheme(!isDark());
-      localStorage.setItem("theme", isDark() ? "dark" : "light");
+      var box = control.getBoundingClientRect();
+      root.style.setProperty("--reveal-x", box.left + box.width / 2 + "px");
+      root.style.setProperty("--reveal-y", box.top + box.height / 2 + "px");
+      var dark = !isDark();
+      localStorage.setItem("theme", dark ? "dark" : "light");
+      Motion.run("theme", function () { setTheme(dark); });
     });
   });
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", function (e) {

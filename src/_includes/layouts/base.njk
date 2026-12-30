@@ -16,6 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="{{ '/assets/css/style.css' | url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/motion.css' | url }}">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&display=block">
   <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&family=Noto+Serif:wght@700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
   <noscript>
@@ -29,66 +30,47 @@
       document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
     })();
   </script>
+  <script src="{{ '/assets/js/motion.js' | url }}"></script>
 </head>
-<body class="{% if page.url == "/staff/" %}tone-stay {% endif %}{% for group in home.groups %}{% for entry in group.entries %}{% if entry.url == page.url %}tone-{{ group.id }} {% endif %}{% endfor %}{% endfor %}">
+<body{% if standalone %} class="tone-stay"{% endif %}>
   <a href="#main-content" class="skip-link" data-i18n="skip">跳到主要內容</a>
+  {% set tone %}{% for group in home.groups %}{% for entry in group.entries %}{% if entry.url == page.url %} tone-{{ group.id }}{% endif %}{% endfor %}{% endfor %}{% endset %}
 
-  <header class="site-header{% if page.url == "/" %} site-header--home{% endif %}">
-    {% include "scene.njk" %}
-    <div class="site-header__row">
-      {% if page.url == "/" %}
-      <a href="{{ '/' | url }}" class="brand" data-staff-url="{{ '/staff/' | url }}">
-        <span class="brand__kicker" data-i18n="hospital">三總松山分院</span>
-        <h1 class="brand__name" data-i18n="siteName">8 樓病房小幫手</h1>
-      </a>
-      {% else %}
-      <div class="site-header__leading">
-        <button type="button" class="round-btn" id="page-back" data-fallback="{{ '/' | url }}" aria-label="返回上一頁" data-i18n-aria="back">
-          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
-        </button>
-        <h1 class="site-header__title">{{ title }}</h1>
-      </div>
-      {% endif %}
-
-      <div class="controls">
-        <div class="menu-wrap">
-          <button type="button" id="display-toggle" class="round-btn round-btn--aa" aria-label="字體大小" aria-haspopup="true" aria-expanded="false" data-i18n-aria="fontGroup">Aa</button>
-          <div class="menu menu--sizes" id="display-menu" hidden>
-            <button type="button" id="font-smaller" class="round-btn" aria-label="縮小字體" data-i18n-aria="fontSmaller">
-              <span class="material-symbols-outlined" aria-hidden="true">text_decrease</span>
-            </button>
-            <button type="button" id="font-larger" class="round-btn" aria-label="放大字體" data-i18n-aria="fontLarger">
-              <span class="material-symbols-outlined" aria-hidden="true">text_increase</span>
-            </button>
-          </div>
-        </div>
-        <div class="menu-wrap">
-          <button type="button" id="lang-toggle" class="round-btn" aria-label="語言" aria-haspopup="true" aria-expanded="false" data-i18n-aria="language">
-            <span class="material-symbols-outlined" aria-hidden="true">translate</span>
-          </button>
-          <ul class="menu" id="lang-menu" role="menu" hidden></ul>
-        </div>
-        <button type="button" id="theme-toggle" class="round-btn" aria-label="切換日間/夜間模式" data-i18n-aria="theme">
-          <span class="material-symbols-outlined" id="theme-toggle-icon" aria-hidden="true">dark_mode</span>
-        </button>
-      </div>
-    </div>
-  </header>
-
+  {% if standalone %}
+  {% include "shell/page-header.njk" %}
   <main id="main-content" class="page">
     {{ content | safe }}
   </main>
-
-  <footer class="site-footer">
-    <p data-i18n="footerDisclaimer">如頁面資訊與現場公告不一致,請以護理站現場說明為準。</p>
-  </footer>
+  {% include "shell/footer.njk" %}
+  {% else %}
+  {% include "shell/home.njk" %}
+  {% include "shell/footer.njk" %}
+  {% if page.url != "/" %}
+  <div class="screen{{ tone }}">
+    <div class="screen__content">
+      {% include "shell/page-header.njk" %}
+      <main class="page"{% if pageScript %} data-page="{{ pageScript }}"{% endif %}>
+        {{ content | safe }}
+      </main>
+      {% include "shell/footer.njk" %}
+    </div>
+  </div>
+  {% endif %}
+  {% endif %}
 
   <script src="{{ '/assets/js/ui.js' | url }}"></script>
   <script src="{{ '/assets/js/core.js' | url }}"></script>
+  {# 頁面腳本:僅註冊,screen 啟動 #}
+  {% for name in ["rooms", "self-pay", "visiting"] %}
+  <script src="{{ ('/assets/js/pages/' + name + '.js') | url }}"></script>
+  {% endfor %}
   {% for name in scripts %}{% set folder = "" if "/" in name else "pages/" %}
   <script src="{{ ('/assets/js/' + folder + name + '.js') | url }}"></script>
   {% endfor %}
   <script src="{{ '/assets/js/paper.js' | url }}"></script>
+  <script src="{{ '/assets/js/tear.js' | url }}"></script>
+  <script src="{{ '/assets/js/i18n-dict.js' | url }}"></script>
   <script src="{{ '/assets/js/i18n.js' | url }}"></script>
+  <script src="{{ '/assets/js/screen.js' | url }}"></script>
 </body>
 </html>

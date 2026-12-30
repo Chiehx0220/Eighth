@@ -1,10 +1,10 @@
 /* 價目篩選 */
-(function () {
-  var search = document.getElementById("price-search");
+Pages.define("self-pay", function (root) {
+  var search = root.querySelector("#price-search");
   if (!search) return;
-  var tabs = document.querySelectorAll(".cat-tab");
-  var groups = document.querySelectorAll(".price-group");
-  var empty = document.getElementById("price-empty");
+  var tabs = root.querySelectorAll(".cat-tab");
+  var groups = root.querySelectorAll(".price-group");
+  var empty = root.querySelector("#price-empty");
   var active = null;
 
   /* 篩選優先序 */
@@ -25,27 +25,33 @@
     empty.hidden = total !== 0;
   }
 
+  /* 品項重排接續 */
+  var items = root.querySelectorAll(".price-item");
+  function mark(on) {
+    items.forEach(function (item, i) { Motion.name(item, on && !item.hidden ? "item-" + i : ""); });
+  }
   search.addEventListener("input", filter);
   tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
       active = active === tab.dataset.cat && !search.value ? null : tab.dataset.cat;
       search.value = "";
-      filter();
+      Motion.shared("fade", mark, filter);
     });
   });
 
-  var title = document.getElementById("item-image-title");
-  var body = document.getElementById("item-image-body");
-  var sheet = UI.dialog(document.getElementById("item-image-dialog"), function () { body.replaceChildren(); });
-  document.getElementById("item-image-close").addEventListener("click", sheet.close);
+  var title = root.querySelector("#item-image-title");
+  var body = root.querySelector("#item-image-body");
+  var sheet = UI.dialog(root.querySelector("#item-image-dialog"));
+  root.querySelector("#item-image-close").addEventListener("click", sheet.close);
 
-  document.querySelectorAll(".price-item__photo").forEach(function (button) {
+  root.querySelectorAll(".price-item__photo").forEach(function (button) {
     button.addEventListener("click", function () {
-      title.textContent = button.dataset.name;
-      body.replaceChildren(document.getElementById(button.dataset.target).content.cloneNode(true));
+      I18n.copy(button.previousElementSibling, title);
+      body.replaceChildren(root.querySelector("#" + button.dataset.target).content.cloneNode(true));
       var track = body.querySelector(".gallery__track");
       var slides = body.querySelectorAll(".gallery__photo");
       var dots = body.querySelectorAll(".gallery__dot");
+      slides.forEach(function (img, i) { img.alt = title.textContent + " " + (i + 1); });
       if (slides.length > 1) {
         var slider = UI.carousel(track, slides, dots);
         dots.forEach(function (dot, i) {
@@ -55,4 +61,4 @@
       sheet.open();
     });
   });
-})();
+});

@@ -16,8 +16,24 @@
 .perf--v { width: 14px; height: auto; margin: 0 -1px; align-self: stretch; }
 
 /* 撕片 */
-.torn { position: fixed; z-index: 60; pointer-events: none; filter: drop-shadow(0 7px 7px rgba(0, 0, 0, 0.35)); }
-.torn > * { position: absolute; inset: 0; margin: 0; filter: none; }
+/* transform 動畫,contain 防溢出 */
+/* 畫面層:獨立捲動,+1px 阻斷 scroll chaining */
+.screen { position: fixed; inset: 0; z-index: 40; overflow: hidden auto; overscroll-behavior: contain; background: var(--board); }
+.screen__content { min-height: calc(100% + 1px); }
+/* 覆蓋層:隱藏內容,保留版面 */
+[data-covered] > .site-header .site-header__row > :first-child,
+[data-covered] > main,
+[data-covered] > footer { opacity: 0; }
+
+.torn { position: absolute; z-index: 60; pointer-events: none; contain: layout; will-change: transform; }
+.page > .torn { margin: 0; }
+.torn__layer, .torn .torn__copy { position: absolute; inset: 0; margin: 0; }
+.torn .torn__copy { filter: none; }
+.torn__flap { filter: drop-shadow(-3px 6px 6px rgba(0, 0, 0, 0.4)); }
+.torn__clip { position: absolute; overflow: hidden; transform-origin: 100% 50%; will-change: transform; }
+.torn__unclip, .torn__mirror, .torn__light { position: absolute; will-change: transform; }
+.torn__mirror { inset: 0; transform-origin: 0 0; }
+.torn__light { inset: 0 -100%; }
 .torn__pulp * { background: var(--pulp) !important; color: transparent !important; border-color: transparent !important; box-shadow: none !important; }
 .torn__pulp svg, .torn__pulp img, .torn__pulp .material-symbols-outlined { visibility: hidden; }
 
@@ -53,7 +69,6 @@
 .btn:disabled { opacity: 0.4; cursor: not-allowed; }
 .btn--solid { background: var(--tone); color: var(--paper); }
 .btn--soft { background: var(--tint); color: var(--tone); }
-.btn--line { border-color: var(--rule); }
 .btn--text { color: var(--tone); padding-inline: 14px; }
 .btn--board { background: var(--accent); color: var(--on-accent); }
 .btn--wide { width: 100%; }
@@ -127,7 +142,6 @@ select.field__input option, select.field__input optgroup { background: var(--pap
   color: var(--ink);
 }
 .sheet::backdrop { background: rgba(8, 18, 13, 0.6); }
-.sheet[open] { animation: sheet-in 0.25s ease-out; }
 .sheet__title { font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
 .sheet__title .material-symbols-outlined { color: var(--tone); }
 .sheet__subtitle { margin-top: 6px; font-size: 0.82rem; color: var(--ink-soft); }
@@ -136,11 +150,3 @@ select.field__input option, select.field__input optgroup { background: var(--pap
 .sheet__status--warning { color: var(--warn); }
 .sheet__status--success { color: var(--ok); }
 .sheet__status--error { color: var(--danger); }
-
-@keyframes sheet-in {
-  from { opacity: 0; transform: translateY(14px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sheet[open] { animation: none; }
-}

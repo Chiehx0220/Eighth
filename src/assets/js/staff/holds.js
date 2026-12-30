@@ -104,7 +104,7 @@
   /* 彈窗/內嵌 */
   var addButton = $("add");
   var node = $("dialog");
-  var sheet = addButton && node ? UI.dialog(node, reset) : null;
+  var sheet = addButton && node ? UI.dialog(node) : null;
   if (sheet) {
     addButton.addEventListener("click", function () {
       reset();

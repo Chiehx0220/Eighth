@@ -1,10 +1,10 @@
 /* 實名提醒 */
-(function () {
-  var node = document.getElementById("visitor-registration-dialog");
+Pages.define("visiting", function (root) {
+  var node = root.querySelector("#visitor-registration-dialog");
   if (!node) return;
   var sheet = UI.dialog(node);
-  sheet.open();
   ["visitor-registration-dismiss", "visitor-registration-link"].forEach(function (id) {
-    document.getElementById(id).addEventListener("click", sheet.close);
+    root.querySelector("#" + id).addEventListener("click", sheet.close);
   });
-})();
+  return function () { sheet.open(); };
+});
